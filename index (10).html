@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>AETHERIUM DERBY: SOVEREIGN SPRINT — อีเธอเรียม เดอร์บี้: มหาศึกนักวิ่งทะยานฟ้า</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" onerror="window.__PEER_FAIL=true"></script>
+<style>
+/* ======================================================================
+   DESIGN SYSTEM — "AETHERIUM GRAND PRIX" (ORIGINAL IP)
+   ====================================================================== */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink-900:#060818; --ink-800:#0B102B; --ink-700:#121A42; --ink-600:#1B265E;
+  --gold:#F6C453; --gold-lt:#FFE8A3; --gold-dk:#C28B22;
+  --rose:#FF568E; --aqua:#38E2F7; --violet:#9E7BFF; --mint:#4AEFB8; --amber:#FF9F4A;
+  --tx-1:#F5F7FF; --tx-2:#C4CBEB; --tx-3:#8A94C4;
+  --ring:rgba(255,255,255,.15); --ring-2:rgba(255,255,255,.28);
+  --glass:linear-gradient(158deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  --r-s:12px; --r-m:18px; --r-l:24px;
+  --sh-1:0 6px 18px rgba(0,0,0,.42);
+  --sh-2:0 14px 38px rgba(0,0,0,.52);
+  --sh-in:inset 0 1px 0 rgba(255,255,255,.22), inset 0 -16px 32px rgba(0,0,0,.22);
+  --f-d:"Kanit","Noto Sans Thai",system-ui,sans-serif;
+  --f-b:"Noto Sans Thai","Kanit",system-ui,sans-serif;
+  --fs:clamp(11px,1.48vmin,15px);
+}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:var(--f-b);font-size:var(--fs);line-height:1.48;font-weight:500;color:var(--tx-1);
+  background:radial-gradient(ellipse 125% 85% at 50% -15%,#1F3A8A 0%,var(--ink-700) 45%,var(--ink-900) 100%);
+  height:100dvh;width:100vw;overflow:hidden;position:fixed;inset:0;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body.reduced-motion *,body.reduced-motion *::before,body.reduced-motion *::after{animation-duration:.01ms!important;transition-duration:.05s!important}
+h1,h2,h3,.f-d{font-family:var(--f-d);font-weight:700;letter-spacing:.15px}
+/* ======================= BACKDROP ======================= */
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg-grad{position:absolute;inset:0;background:
+ radial-gradient(circle at 14% 18%,rgba(56,226,247,.18),transparent 42%),
+ radial-gradient(circle at 86% 12%,rgba(246,196,83,.18),transparent 44%),
+ radial-gradient(circle at 50% 104%,rgba(158,123,255,.24),transparent 56%)}
+.bg-stars{position:absolute;inset:0;opacity:.64;animation:tw 5.5s ease-in-out infinite alternate;background-image:
+ radial-gradient(1.7px 1.7px at 10% 12%,#fff,transparent),
+ radial-gradient(1.7px 1.7px at 31% 26%,#FFE8A3,transparent),
+ radial-gradient(1.2px 1.2px at 56% 8%,#bfe9ff,transparent),
+ radial-gradient(1.7px 1.7px at 73% 30%,#fff,transparent),
+ radial-gradient(1.2px 1.2px at 88% 17%,#ffd1e8,transparent),
+ radial-gradient(1.2px 1.2px at 44% 41%,#fff,transparent),
+ radial-gradient(1.7px 1.7px at 66% 54%,#cfe,transparent)}
+@keyframes tw{from{opacity:.3}to{opacity:.85}}
+.bg-aurora{position:absolute;left:-28%;right:-28%;top:-36%;height:86%;filter:blur(70px);opacity:.34;
+ background:conic-gradient(from 90deg at 50% 50%,rgba(56,226,247,.5),rgba(246,196,83,.42),rgba(158,123,255,.5),rgba(56,226,247,.5));
+ animation:aur 34s linear infinite}
+@keyframes aur{to{transform:rotate(360deg) scale(1.14)}}
+.bg-arcs{position:absolute;left:50%;top:48%;width:145vmax;height:145vmax;margin:-72.5vmax 0 0 -72.5vmax;border-radius:50%;
+ border:1px dashed rgba(246,196,83,.1);box-shadow:0 0 0 14vmin rgba(56,226,247,.025) inset,0 0 0 28vmin rgba(255,255,255,.015) inset;
+ animation:aur 120s linear infinite reverse}
+.bg-spot{position:absolute;top:-12%;width:22vw;height:128vh;transform-origin:50% 0;opacity:.12;filter:blur(20px);
+ background:linear-gradient(180deg,rgba(246,196,83,.85),transparent 68%)}
+.bg-spot.l{left:10%;animation:sw1 9.5s ease-in-out infinite alternate}
+.bg-spot.r{right:10%;animation:sw2 11.5s ease-in-out infinite alternate}
+@keyframes sw1{from{transform:rotate(-18deg)}to{transform:rotate(16deg)}}
+@keyframes sw2{from{transform:rotate(17deg)}to{transform:rotate(-15deg)}}
+.bg-crowd{position:absolute;left:0;right:0;bottom:0;height:16%;opacity:.9;animation:cr 3.8s ease-in-out infinite alternate;
+ background:repeating-radial-gradient(circle at 12px 18px,rgba(4,6,20,.96) 0 9px,transparent 9px 22px)}
+.bg-crowd2{position:absolute;left:0;right:0;bottom:4%;height:14%;opacity:.62;animation:cr 4.8s .4s ease-in-out infinite alternate;
+ background:repeating-radial-gradient(circle at 20px 14px,rgba(24,38,108,.9) 0 8px,transparent 8px 26px)}
+@keyframes cr{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.bg-flag{position:absolute;top:0;width:40px;height:68px;opacity:.38;animation:sway 4.4s ease-in-out infinite alternate;
+ clip-path:polygon(0 0,100% 0,100% 76%,50% 100%,0 76%)}
+@keyframes sway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.bg-mote{position:absolute;border-radius:50%;filter:blur(1px);opacity:.5;animation:flo linear infinite}
+@keyframes flo{0%{transform:translateY(30px) scale(.5);opacity:0}18%{opacity:.78}82%{opacity:.5}100%{transform:translateY(-82vh) scale(1.3);opacity:0}}
+.bg-vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 45%,transparent 55%,rgba(3,5,16,.66) 100%)}
+/* ======================= SHELL ======================= */
+#app{position:relative;z-index:2;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#topbar{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 10px;backdrop-filter:blur(14px);
+ background:linear-gradient(180deg,rgba(8,12,36,.95),rgba(8,12,36,.45));
+ border-bottom:1px solid var(--ring);box-shadow:0 8px 28px rgba(0,0,0,.5)}
+#logo{font-family:var(--f-d);font-weight:800;font-size:1.02em;white-space:nowrap;letter-spacing:.4px;display:flex;align-items:center;gap:6px;
+ background:linear-gradient(94deg,var(--gold-lt),var(--gold) 32%,var(--aqua) 68%,var(--mint));
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 2px 12px rgba(56,226,247,.38))}
+.chip{display:flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.84em;white-space:nowrap;font-weight:600;
+ background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.04));
+ border:1px solid var(--ring);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.chip b{font-family:var(--f-d);color:var(--gold);letter-spacing:2px;font-weight:800}
+.spacer{flex:1}
+.iconbtn{position:relative;width:32px;height:32px;flex:0 0 auto;border-radius:10px;border:1px solid var(--ring);color:var(--tx-1);cursor:pointer;
+ background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.045));font-size:.98em;
+ display:flex;align-items:center;justify-content:center;transition:.16s;
+ box-shadow:var(--sh-1),inset 0 1px 0 rgba(255,255,255,.26)}
+.iconbtn:hover{background:rgba(255,255,255,.26);transform:translateY(-2px)}
+.iconbtn.off{opacity:.38}
+.iconbtn.off::after{content:"";position:absolute;width:20px;height:2px;background:var(--rose);transform:rotate(-40deg)}
+main{flex:1 1 auto;position:relative;min-height:0;overflow:hidden}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;padding:8px;gap:8px;min-height:0;overflow:hidden}
+.screen.active{display:flex;animation:fade .36s cubic-bezier(.2,.85,.3,1)}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel{position:relative;border-radius:var(--r-m);backdrop-filter:blur(16px);background:var(--glass);
+ border:1px solid var(--ring);box-shadow:var(--sh-2),var(--sh-in)}
+.panel.lift{box-shadow:0 20px 50px rgba(0,0,0,.55),var(--sh-in)}
+.pad{padding:8px 12px}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hdr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.eyebrow{font-family:var(--f-d);font-size:.7em;letter-spacing:2.2px;color:var(--gold);text-transform:uppercase;font-weight:700}
+.ttl{font-family:var(--f-d);font-size:1.12em;font-weight:700;line-height:1.2}
+.dim{color:var(--tx-2);font-weight:500}
+.hint{font-size:.82em;color:var(--tx-3);font-weight:500}
+/* buttons & inputs */
+.btn{position:relative;font-family:var(--f-d);padding:9px 16px;border-radius:13px;cursor:pointer;overflow:hidden;
+ border:1px solid rgba(255,255,255,.3);font-weight:700;font-size:.95em;color:#1F1235;transition:.16s;
+ background:linear-gradient(180deg,var(--gold-lt),var(--gold) 52%,var(--gold-dk));
+ box-shadow:0 6px 18px rgba(246,196,83,.28),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(0,0,0,.16)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn:active{transform:translateY(1px)}
+.btn.sec{color:var(--tx-1);background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));
+ box-shadow:var(--sh-1),inset 0 1px 0 rgba(255,255,255,.26)}
+.btn.aq{color:#042432;background:linear-gradient(180deg,#CBF7FF,var(--aqua) 52%,#199EC2)}
+.btn.rs{color:#3A081E;background:linear-gradient(180deg,#FFD0E0,var(--rose) 52%,#C93268)}
+.btn.sm{padding:5px 11px;font-size:.82em;border-radius:10px}
+.btn.big{padding:11px 24px;font-size:1.06em;border-radius:16px}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;filter:grayscale(.65)}
+input,select{font-family:var(--f-b);padding:9px 12px;border-radius:12px;border:1px solid var(--ring);background:rgba(4,8,26,.55);
+ color:var(--tx-1);font-size:.94em;outline:none;font-weight:600;transition:.16s}
+input{width:100%}
+input::placeholder{color:var(--tx-3)}
+input:focus,select:focus{border-color:var(--aqua);box-shadow:0 0 0 3px rgba(56,226,247,.18)}
+.sc-y{overflow-y:auto;overscroll-behavior:contain;min-height:0}
+.sc-x{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.sc-y::-webkit-scrollbar,.sc-x::-webkit-scrollbar{width:6px;height:6px}
+.sc-y::-webkit-scrollbar-track,.sc-x::-webkit-scrollbar-track{background:rgba(0,0,0,.26);border-radius:9px}
+.sc-y::-webkit-scrollbar-thumb,.sc-x::-webkit-scrollbar-thumb{border-radius:9px;background:linear-gradient(180deg,var(--aqua),var(--violet))}
+.dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 10px currentColor,inset 0 -2px 3px rgba(0,0,0,.4)}
+.tag{font-family:var(--f-d);font-size:.74em;padding:2px 8px;border-radius:999px;font-weight:600;
+ background:rgba(255,255,255,.12);border:1px solid var(--ring);white-space:nowrap}
+.tag.off{background:rgba(255,86,142,.22);border-color:rgba(255,86,142,.55);color:#FFD3E0}
+.tag.gd{background:rgba(246,196,83,.2);border-color:rgba(246,196,83,.55);color:var(--gold-lt)}
+.tag.pet{background:rgba(74,239,184,.2);border-color:rgba(74,239,184,.6);color:#C8FFEE}
+.tag.sw{background:rgba(56,226,247,.2);border-color:rgba(56,226,247,.55);color:#CEFAFF}
+.tag.orig{background:rgba(158,123,255,.22);border-color:rgba(158,123,255,.55);color:#E5DAFF}
+/* ======================= MENU ======================= */
+#sc-menu{align-items:center;justify-content:center}
+.menu-wrap{width:min(660px,100%);max-height:100%;padding:16px;display:flex;flex-direction:column;gap:10px;text-align:center}
+.logo-emblem{width:64px;height:64px;margin:0 auto;display:block;filter:drop-shadow(0 6px 18px rgba(56,226,247,.5));animation:bob 2.8s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-6px) rotate(4deg)}}
+.title-big{font-family:var(--f-d);font-size:clamp(21px,4.8vmin,40px);font-weight:800;line-height:1.1;background-size:240% 100%;
+ background-image:linear-gradient(94deg,var(--gold),#fff 24%,var(--aqua) 54%,var(--mint) 78%,var(--gold));
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 6px 20px rgba(56,226,247,.4));animation:sheen 7.5s linear infinite}
+.title-sub{font-family:var(--f-d);font-size:clamp(13px,2.4vmin,18px);color:var(--gold-lt);font-weight:700;letter-spacing:.6px}
+@keyframes sheen{to{background-position:240% 0}}
+.rule-line{display:flex;align-items:center;gap:10px;color:var(--gold);opacity:.75;font-size:.82em}
+.rule-line::before,.rule-line::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.menu-grid .full{grid-column:1/-1}
+.stepper{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap}
+.stepper button{font-family:var(--f-d);width:34px;height:34px;border-radius:10px;border:1px solid var(--ring);cursor:pointer;
+ color:var(--tx-1);font-size:1.2em;font-weight:700;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05))}
+.stepper b{font-family:var(--f-d);min-width:1.6em;font-size:1.5em;color:var(--gold);font-weight:800;text-shadow:0 0 18px rgba(246,196,83,.6)}
+/* ======================= FILTER BAR & CARDS ======================= */
+.filter-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 10px}
+.filter-bar input{flex:1 1 150px;min-width:120px;padding:6px 11px;font-size:.86em}
+.filter-tabs{display:flex;gap:5px;flex-wrap:wrap}
+.ftab{font-family:var(--f-d);padding:5px 10px;border-radius:999px;font-size:.78em;font-weight:700;cursor:pointer;
+ border:1px solid var(--ring);background:rgba(255,255,255,.07);color:var(--tx-2);transition:.15s;white-space:nowrap}
+.ftab.active{background:linear-gradient(90deg,rgba(246,196,83,.32),rgba(56,226,247,.25));border-color:var(--gold);color:#fff;box-shadow:0 0 14px rgba(246,196,83,.3)}
+.card{position:relative;border-radius:var(--r-m);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;
+ background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.035));border:1px solid var(--ring);
+ box-shadow:var(--sh-2),inset 0 1px 0 rgba(255,255,255,.24);
+ transition:transform .2s cubic-bezier(.2,.9,.3,1.4),box-shadow .2s,border-color .2s}
+.card .crest-zone{position:relative;display:flex;align-items:center;gap:9px;padding:9px 10px 6px}
+.card .crest-zone::before{content:"";position:absolute;inset:-60% -30% auto -30%;height:190%;pointer-events:none;
+ background:radial-gradient(ellipse at 18% 40%,var(--cc,rgba(246,196,83,.5)),transparent 62%);opacity:.72}
+.card .ava{position:relative;flex:0 0 auto;width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+ overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(6,8,28,.75));
+ border:1.5px solid var(--ring-2);box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3),0 0 18px var(--cc)}
+.card .ava svg,.ava-svg svg{width:100%;height:100%;display:block}
+.card .idz{position:relative;min-width:0;flex:1}
+.card .cname{font-family:var(--f-d);font-weight:700;font-size:.98em;line-height:1.22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .ctier{font-size:.71em;font-weight:700;color:var(--gold);letter-spacing:.4px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.card .cbody{padding:0 10px 7px;font-size:.81em;line-height:1.38;color:var(--tx-2);font-weight:500;flex:1}
+.card .cfoot{padding:0 10px 9px;display:flex;align-items:center;gap:6px}
+.card .info-btn{position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:50%;border:1px solid var(--ring);
+ background:rgba(6,8,28,.75);color:var(--gold-lt);font-size:.76em;display:flex;align-items:center;justify-content:center;z-index:3;cursor:pointer}
+.card .info-btn:hover{background:var(--gold);color:#111}
+.pbar{flex:1;height:5px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--aqua),var(--gold))}
+.pval{font-family:var(--f-d);font-size:.73em;font-weight:700;color:var(--tx-2)}
+.card:hover{transform:translateY(-4px) scale(1.01);border-color:var(--cc);box-shadow:0 18px 36px rgba(0,0,0,.55),0 0 24px var(--cc)}
+.card.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 18px 40px rgba(246,196,83,.3)}
+.card.dis{opacity:.26;pointer-events:none;filter:grayscale(.9)}
+.grid-cards{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-content:start;padding:2px}
+@media(max-width:560px){.grid-cards{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+ .card .ava{width:42px;height:42px}}
+/* =================== LOBBY / DRAFT / SELECT =================== */
+.codebox{font-family:var(--f-d);font-size:clamp(28px,8vmin,56px);font-weight:800;letter-spacing:.22em;color:var(--gold);
+ text-shadow:0 0 30px rgba(246,196,83,.62),0 3px 0 rgba(0,0,0,.4)}
+.plist{display:flex;flex-direction:column;gap:7px;padding:10px}
+.prow{display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:14px;border:1px solid var(--ring);
+ background:linear-gradient(120deg,rgba(255,255,255,.1),rgba(0,0,0,.2))}
+#draftPool{flex:1 1 auto;min-height:0}
+.teamstrip{flex:0 0 auto;display:flex;gap:7px;padding:7px}
+.tsi{flex:0 0 auto;min-width:136px;border-radius:13px;padding:5px 8px 6px 10px;position:relative;overflow:hidden;
+ border:1px solid var(--ring);background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(0,0,0,.26));transition:.2s}
+.tsi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pc);box-shadow:0 0 14px var(--pc)}
+.tsi.cur{border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold),0 8px 20px rgba(246,196,83,.28);transform:translateY(-2px)}
+.tsi.me{background:linear-gradient(150deg,rgba(246,196,83,.16),rgba(0,0,0,.26))}
+.tsi-head{display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.tsi-name{font-family:var(--f-d);font-weight:700;font-size:.84em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tsi-n{font-family:var(--f-d);font-size:.74em;color:var(--gold);font-weight:700}
+.tsi-icons{display:flex;gap:4px}
+.mini{width:27px;height:27px;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto;
+ background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(0,0,0,.35));border:1px solid var(--ring);cursor:pointer}
+.mini.empty{opacity:.3;color:var(--tx-3);cursor:default}
+#selPool{flex:1 1 auto;min-height:0;display:grid;gap:9px;padding:9px;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+@media(min-width:900px){#selPool{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}}
+.selcard{position:relative;border-radius:var(--r-l);padding:10px;cursor:pointer;overflow:hidden;min-height:0;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;
+ background:linear-gradient(162deg,rgba(255,255,255,.155),rgba(255,255,255,.035));border:1.5px solid var(--ring);
+ box-shadow:var(--sh-2),inset 0 1px 0 rgba(255,255,255,.26);transition:transform .2s,box-shadow .2s,border-color .2s}
+.selcard::before{content:"";position:absolute;inset:auto -34% -58% -34%;height:124%;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,var(--cc),transparent 64%);opacity:.6}
+.selcard>*{position:relative;z-index:1}
+.selcard:hover{transform:translateY(-4px) scale(1.015);border-color:var(--cc)}
+.selcard.sel{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold),0 18px 36px rgba(246,196,83,.34)}
+.selcard.dis{opacity:.24;pointer-events:none;filter:grayscale(.9)}
+.selcard .ava2{width:clamp(42px,8vmin,68px);height:clamp(42px,8vmin,68px);border-radius:16px;overflow:hidden;
+ border:1.5px solid var(--ring-2);background:rgba(8,10,32,.65);box-shadow:0 6px 14px rgba(0,0,0,.55)}
+.selcard .cname2{font-family:var(--f-d);font-weight:700;font-size:clamp(12px,2.1vmin,19px)}
+.selcard .cdesc2{font-size:clamp(10px,1.58vmin,13px);color:#E3EAFF;line-height:1.35;font-weight:500;overflow:hidden}
+.selcard .lockb{position:absolute;top:7px;right:9px;font-family:var(--f-d);font-size:.75em;color:var(--gold);font-weight:700;z-index:2}
+.selcard .usedt{font-size:.76em;color:var(--rose);font-weight:700}
+.selstatus{display:flex;gap:6px;align-items:center}
+.sbadge{display:flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:.8em;white-space:nowrap;flex:0 0 auto;
+ border:1px solid var(--ring);background:rgba(0,0,0,.26);font-weight:600}
+.sbadge.ok{border-color:var(--mint);background:rgba(74,239,184,.16);color:#D6FFF0}
+/* =================== RACE BOARD =================== */
+#sc-race{padding:6px;gap:6px}
+.race-top{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+.turnstrip{display:flex;gap:5px;flex:1;padding:1px 1px 4px}
+.tchip{display:flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.81em;white-space:nowrap;flex:0 0 auto;
+ background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(0,0,0,.26));border:1px solid var(--ring);transition:.22s;font-weight:600}
+.tchip.cur{background:linear-gradient(90deg,rgba(246,196,83,.45),rgba(56,226,247,.28));border-color:var(--gold);
+ box-shadow:0 0 18px rgba(246,196,83,.48);transform:scale(1.04)}
+.tchip.fin{opacity:.42}
+.tchip.elim{opacity:.28;text-decoration:line-through;border-color:var(--rose)}
+.tchip .mini-ava{width:18px;height:18px;border-radius:50%;overflow:hidden;display:inline-flex}
+#boardWrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px;overflow:hidden;position:relative}
+#board{position:relative;--cell:44px;transition:transform .38s cubic-bezier(.2,.85,.3,1)}
+#board.cam-follow{transform-origin:center center}
+.trackpath{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.p-outer{fill:none;stroke:rgba(0,0,0,.52);stroke-width:.76;stroke-linecap:round;stroke-linejoin:round}
+.p-mid{fill:none;stroke:rgba(255,255,255,.12);stroke-width:.62;stroke-linecap:round;stroke-linejoin:round}
+.p-flow{fill:none;stroke:url(#tg);stroke-width:.21;stroke-linecap:round;stroke-linejoin:round;opacity:.92;
+ stroke-dasharray:.32 .55;animation:flow 2.4s linear infinite;filter:drop-shadow(0 0 4px rgba(56,226,247,.95))}
+@keyframes flow{to{stroke-dashoffset:-.87}}
+.cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr)}
+.cell{position:relative;margin:6.5%;border-radius:22%;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(6,9,28,.62));border:1px solid rgba(255,255,255,.14);
+ box-shadow:inset 0 2px 9px rgba(0,0,0,.5),0 4px 10px rgba(0,0,0,.32)}
+.cell .cnum{position:absolute;top:5%;left:9%;font-family:var(--f-d);font-size:calc(var(--cell)*.19);color:rgba(255,255,255,.36);font-weight:700;line-height:1}
+.cell .cico{font-size:calc(var(--cell)*.33);filter:drop-shadow(0 2px 5px rgba(0,0,0,.7))}
+.cell .clabel{position:absolute;bottom:4%;left:0;right:0;text-align:center;font-family:var(--f-d);font-size:calc(var(--cell)*.16);font-weight:700}
+.cell.start{border-color:rgba(74,239,184,.75);background:linear-gradient(160deg,rgba(74,239,184,.3),rgba(6,9,28,.62));
+ box-shadow:inset 0 2px 9px rgba(0,0,0,.42),0 0 18px rgba(74,239,184,.4)}
+.cell.start .clabel{color:#C9FFEC}
+.cell.finish{border-color:rgba(246,196,83,.88);box-shadow:inset 0 2px 9px rgba(0,0,0,.42),0 0 26px rgba(246,196,83,.55);
+ background:repeating-conic-gradient(rgba(255,255,255,.88) 0 25%,rgba(14,18,52,.92) 0 50%) 0 0/50% 50%}
+.cell.finish .clabel{color:var(--gold-lt);text-shadow:0 1px 3px #000}
+.cell.sp-star{border-color:rgba(246,196,83,.72);background:linear-gradient(160deg,rgba(246,196,83,.28),rgba(6,9,28,.62));animation:spp 2.3s ease-in-out infinite}
+.cell.sp-trip{border-color:rgba(255,86,142,.72);background:linear-gradient(160deg,rgba(255,86,142,.26),rgba(6,9,28,.62));animation:spp 2.3s ease-in-out infinite}
+.cell.sp-fwd{border-color:rgba(56,226,247,.72);background:linear-gradient(160deg,rgba(56,226,247,.26),rgba(6,9,28,.62))}
+.cell.sp-back{border-color:rgba(158,123,255,.72);background:linear-gradient(160deg,rgba(158,123,255,.26),rgba(6,9,28,.62))}
+@keyframes spp{0%,100%{filter:brightness(1)}50%{filter:brightness(1.38)}}
+.toks{position:absolute;inset:0;pointer-events:none}
+.tok{position:absolute;width:calc(var(--cell)*.54);height:calc(var(--cell)*.54);border-radius:50%;left:0;top:0;
+ display:flex;align-items:center;justify-content:center;overflow:hidden;border:2.2px solid rgba(255,255,255,.95);
+ transform:translate(-50%,-50%) scale(var(--ts,1)) rotate(var(--rot,0deg));
+ transition-property:left,top,box-shadow;transition-duration:120ms;transition-timing-function:linear;
+ box-shadow:0 5px 14px rgba(0,0,0,.75),0 0 14px var(--pc,#fff),inset 0 -3px 7px rgba(0,0,0,.45)}
+.tok svg{width:100%;height:100%;display:block}
+.tok::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--sc,var(--gold));opacity:0;pointer-events:none}
+.tok.cast{box-shadow:0 5px 14px rgba(0,0,0,.6),0 0 0 3px var(--sc),0 0 36px 12px var(--sc);z-index:30!important}
+.tok.cast::after{animation:aura .85s ease-out 2}
+@keyframes aura{0%{opacity:.95;transform:scale(.5)}100%{opacity:0;transform:scale(2.35)}}
+.tok.hit{animation:hitx .52s ease}
+@keyframes hitx{0%,100%{transform:translate(-50%,-50%) scale(var(--ts,1))}
+ 22%{transform:translate(-64%,-50%) scale(var(--ts,1)) rotate(-16deg)}
+ 50%{transform:translate(-36%,-50%) scale(var(--ts,1)) rotate(14deg)}}
+.tok.trip{--rot:76deg;filter:grayscale(.55) brightness(.82)}
+.tok.elim{--rot:180deg;filter:grayscale(1) brightness(.45);opacity:.38}
+.tok.fin{animation:winpop .9s ease}
+@keyframes winpop{0%{transform:translate(-50%,-50%) scale(var(--ts,1))}45%{transform:translate(-50%,-50%) scale(calc(var(--ts,1)*1.55))}100%{transform:translate(-50%,-50%) scale(var(--ts,1))}}
+.tok.act{animation:pul 1.2s ease-in-out infinite;z-index:25!important}
+@keyframes pul{0%,100%{box-shadow:0 5px 14px rgba(0,0,0,.75),0 0 13px var(--pc)}50%{box-shadow:0 5px 14px rgba(0,0,0,.75),0 0 32px 9px var(--pc)}}
+.fx{position:absolute;pointer-events:none;font-family:var(--f-d);font-size:calc(var(--cell)*.31);z-index:40;font-weight:700;white-space:nowrap;
+ animation:fxup 1.2s ease-out forwards;text-shadow:0 2px 9px #000,0 0 14px currentColor;transform:translate(-50%,-50%)}
+@keyframes fxup{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}22%{opacity:1;transform:translate(-50%,-130%) scale(1.15)}
+ 100%{opacity:0;transform:translate(-50%,-260%) scale(.95)}}
+.shock{position:absolute;border-radius:50%;border:3px solid var(--gold);transform:translate(-50%,-50%);
+ animation:shk .82s ease-out forwards;pointer-events:none;z-index:35}
+@keyframes shk{from{opacity:.95;width:10px;height:10px}to{opacity:0;width:148px;height:148px}}
+.skillcast{position:absolute;left:50%;top:4px;transform:translateX(-50%) translateY(-18px) scale(.9);z-index:50;
+ font-family:var(--f-d);padding:6px 18px;border-radius:999px;font-weight:700;font-size:clamp(11px,1.9vmin,16px);white-space:nowrap;
+ opacity:0;pointer-events:none;transition:.28s cubic-bezier(.2,.9,.3,1.5);color:#110A28;
+ background:linear-gradient(180deg,#fff,var(--sc,var(--gold)));
+ box-shadow:0 12px 32px rgba(0,0,0,.6),0 0 34px var(--sc,var(--gold)),inset 0 1px 0 #fff}
+.skillcast.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+/* player grid */
+.pgrid{flex:0 0 auto;display:grid;gap:5px;padding:6px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+@media(max-width:620px){.pgrid{grid-template-columns:repeat(2,1fr);gap:4px;padding:4px}}
+.pbcard{position:relative;border-radius:13px;padding:4px 8px 5px 11px;overflow:hidden;min-width:0;cursor:pointer;
+ display:flex;flex-direction:column;border:1px solid var(--ring);transition:.22s;
+ background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(0,0,0,.28))}
+.pbcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pc);box-shadow:0 0 14px var(--pc)}
+.pbcard.cur{border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold),0 8px 20px rgba(246,196,83,.28)}
+.pbcard.cast{border-color:var(--sc,var(--gold));box-shadow:0 0 0 2px var(--sc),0 0 24px var(--sc)}
+.pbcard.off{opacity:.48}
+.pbtop{display:flex;align-items:center;gap:5px;min-width:0}
+.pbava{width:22px;height:22px;border-radius:6px;overflow:hidden;flex:0 0 auto;display:inline-flex;border:1px solid var(--ring)}
+.pbname{font-family:var(--f-d);font-weight:700;font-size:.83em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbsc{font-family:var(--f-d);font-weight:800;color:var(--gold);font-size:.98em;flex:0 0 auto}
+.pbchar{font-family:var(--f-d);font-size:.76em;font-weight:700;color:var(--aqua);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbdesc{font-size:.7em;line-height:1.26;color:var(--tx-2);font-weight:500;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.pbmeta{font-size:.7em;color:var(--gold-lt);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.88}
+.actionbar{flex:0 0 auto;padding:7px;display:flex;gap:8px;align-items:center;min-height:56px}
+.die{font-family:var(--f-d);width:44px;height:44px;border-radius:13px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+ font-weight:800;font-size:1.38em;color:#1A1034;background:linear-gradient(160deg,#fff,#DDE6FF 58%,#9FB2EA);
+ box-shadow:0 7px 18px rgba(0,0,0,.55),inset 0 2px 0 #fff,inset 0 -3px 0 rgba(0,0,0,.2)}
+.die.roll{animation:dr .55s cubic-bezier(.3,1.4,.5,1)}
+@keyframes dr{0%{transform:rotate(0) scale(1)}55%{transform:rotate(220deg) scale(1.28)}100%{transform:rotate(360deg) scale(1)}}
+#actBtns{display:flex;gap:6px;flex:0 1 auto;max-width:58%;padding-bottom:2px}
+#actBtns .btn{padding:8px 13px;font-size:.86em;flex:0 0 auto;white-space:nowrap}
+#phaseMsg{font-family:var(--f-d);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92em}
+#logline{font-size:.8em;color:var(--tx-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+/* =================== REVEAL / RESULT / MODALS =================== */
+.revealgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));align-content:center;flex:1;min-height:0;padding:11px}
+.revcard{border-radius:var(--r-l);padding:12px;text-align:center;border:1px solid var(--ring);animation:flip .68s cubic-bezier(.2,.9,.3,1.3) both;
+ background:linear-gradient(162deg,rgba(255,255,255,.16),rgba(255,255,255,.045));box-shadow:var(--sh-2);display:flex;flex-direction:column;align-items:center;gap:6px}
+@keyframes flip{from{transform:rotateY(94deg) scale(.75);opacity:0}to{transform:none;opacity:1}}
+.podium{display:flex;flex-direction:column;gap:7px;padding:10px}
+.prow2{display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:14px;border:1px solid var(--ring);
+ background:linear-gradient(120deg,rgba(255,255,255,.08),rgba(0,0,0,.22))}
+.prow2.g1{background:linear-gradient(90deg,rgba(246,196,83,.34),rgba(0,0,0,.2));border-color:var(--gold);box-shadow:0 0 22px rgba(246,196,83,.25)}
+.prow2.g2{background:linear-gradient(90deg,rgba(190,225,255,.24),rgba(0,0,0,.2))}
+.prow2 .who{flex:1;min-width:0}
+.prow2 .nm{font-family:var(--f-d);font-weight:700}
+.prow2 .sub{font-size:.78em;color:var(--tx-2)}
+.prow2 .sc{font-family:var(--f-d);font-weight:800;color:var(--gold);font-size:1.15em}
+.fw{position:fixed;width:8px;height:8px;border-radius:50%;z-index:60;pointer-events:none;animation:fwk 1.4s ease-out forwards}
+@keyframes fwk{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(3,5,18,.85);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:12px}
+.modal.show{display:flex;animation:fade .26s}
+.modal .box{width:min(820px,100%);max-height:88vh;display:flex;flex-direction:column;padding:14px;gap:9px}
+.modal .box h3{margin-top:6px;color:var(--gold-lt)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px;margin-top:6px}
+.stat-box{padding:8px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--ring);text-align:center}
+.stat-box b{display:block;font-family:var(--f-d);font-size:1.22em;color:var(--gold)}
+.map-table{width:100%;border-collapse:collapse;font-size:.82em}
+.map-table th,.map-table td{padding:6px 8px;border-bottom:1px solid var(--ring);text-align:left}
+.map-table th{color:var(--gold);font-family:var(--f-d);position:sticky;top:0;background:#0D1333}
+#errPanel{position:fixed;left:8px;right:8px;bottom:8px;z-index:99;display:none;border-radius:14px;padding:10px 14px;font-size:.88em;
+ background:linear-gradient(180deg,#D42250,#7D0C26);border:2px solid #FF6F90;box-shadow:0 14px 36px rgba(0,0,0,.68)}
+#errPanel.show{display:block;animation:fade .28s}
+#errPanel b{display:block;margin-bottom:2px;font-family:var(--f-d)}
+#errPanel button{float:right;background:#fff;color:#7D0C26;border:0;border-radius:8px;padding:3px 10px;font-weight:700;cursor:pointer;font-family:var(--f-d)}
+.toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:90;padding:8px 18px;border-radius:999px;
+ font-family:var(--f-d);font-weight:700;background:rgba(8,12,38,.96);border:1px solid var(--gold);color:var(--gold);
+ opacity:0;transition:.28s;pointer-events:none;max-width:92vw;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.62)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(4px)}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true">
+  <div class="bg-grad"></div><div class="bg-aurora"></div><div class="bg-arcs"></div><div class="bg-stars"></div>
+  <div class="bg-spot l"></div><div class="bg-spot r"></div>
+  <div class="bg-flag" style="left:6%;background:linear-gradient(180deg,#38E2F7,transparent)"></div>
+  <div class="bg-flag" style="left:23%;animation-delay:.6s;background:linear-gradient(180deg,#F6C453,transparent)"></div>
+  <div class="bg-flag" style="left:71%;animation-delay:1.1s;background:linear-gradient(180deg,#FF568E,transparent)"></div>
+  <div class="bg-flag" style="left:90%;animation-delay:.3s;background:linear-gradient(180deg,#4AEFB8,transparent)"></div>
+  <div class="bg-crowd2"></div><div class="bg-crowd"></div>
+  <div id="parts"></div><div class="bg-vig"></div>
+</div>
+
+<div id="errPanel"><button id="errClose">ปิด</button><b>⚠️ เกิดข้อผิดพลาดในระบบ</b><span id="errText"></span></div>
+<div id="toast" class="toast"></div>
+
+<div id="app">
+  <header id="topbar">
+    <span id="logo">⚡ AETHERIUM DERBY</span>
+    <span class="chip" id="chipRoom" style="display:none">ห้อง <b id="roomCode">-----</b></span>
+    <span class="chip" id="chipRace" style="display:none">เลก <b id="raceNum">1</b>/4</span>
+    <span class="chip" id="chipPhase" style="display:none"><span id="phaseName">—</span></span>
+    <span class="spacer"></span>
+    <button class="iconbtn" id="btnLogModal" title="บันทึกการแข่ง & กล้อง">📜</button>
+    <button class="iconbtn" id="btnSettings" title="ตั้งค่าความเร็ว & กราฟิก">⚙️</button>
+    <button class="iconbtn" id="btnMusic" title="เพลงประกอบ">🎵</button>
+    <button class="iconbtn" id="btnSfx" title="เสียงเอฟเฟกต์">🔊</button>
+    <button class="iconbtn" id="btnRules" title="กติกา">❔</button>
+    <button class="iconbtn" id="btnHome" title="กลับเมนูหลัก">🏠</button>
+  </header>
+
+  <main>
+    <!-- ===== MENU ===== -->
+    <section class="screen active" id="sc-menu">
+      <div class="menu-wrap panel lift sc-y">
+        <div>
+          <svg class="logo-emblem" viewBox="0 0 80 80">
+            <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE8A3"/><stop offset="50%" stop-color="#38E2F7"/><stop offset="100%" stop-color="#9E7BFF"/></linearGradient></defs>
+            <polygon points="40,4 72,22 72,58 40,76 8,58 8,22" fill="rgba(18,26,66,.85)" stroke="url(#lg1)" stroke-width="3.5"/>
+            <path d="M24,52 L40,16 L56,52 L46,52 L40,36 L34,52 Z" fill="url(#lg1)"/>
+            <circle cx="40" cy="58" r="5" fill="#F6C453"/>
+          </svg>
+        </div>
+        <div class="eyebrow">AETHERIUM DERBY : SOVEREIGN SPRINT</div>
+        <div class="title-big">อีเธอเรียม เดอร์บี้</div>
+        <div class="title-sub">มหาศึกนักวิ่งทะยานฟ้า · 71 นักวิ่งแห่งจักรวาลอีเทอร์</div>
+        <div class="rule-line">✦ 28 ตำนานดั้งเดิม · 36 ภาคสายลมใหม่ · 7 สัตว์เลี้ยงคู่ใจ ✦</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left">
+          <div>
+            <div class="hint">ชื่อผู้เล่นของคุณ</div>
+            <input id="inName" maxlength="12" placeholder="ใส่ชื่อนักแข่ง…">
+          </div>
+          <div>
+            <div class="hint">ระดับความฉลาดบอท (AI)</div>
+            <select id="selAiDiff" style="width:100%">
+              <option value="normal">⚖️ มาตรฐาน (Normal)</option>
+              <option value="tactical" selected>🧠 กลยุทธ์สูง (Tactical)</option>
+              <option value="grandmaster">👑 ปรมาจารย์ (Grandmaster)</option>
+            </select>
+          </div>
+        </div>
+        <div class="menu-grid">
+          <div class="full panel pad" style="display:flex;flex-direction:column;gap:8px">
+            <div class="ttl">🤖 โหมดเล่นคนเดียว (SOLO / BOT)</div>
+            <div class="stepper">
+              <button id="pmMinus" type="button">−</button><b id="pmCount">4</b><button id="pmPlus" type="button">+</button>
+              <span class="hint">ผู้เล่นทั้งหมด (2–6 คน)<br>ดราฟต์ได้ทั้ง 71 ตัวละคร</span>
+              <select id="selDraftPoolMode" style="max-width:210px">
+                <option value="all">🌟 สุ่มจากทั้งหมด (71 ตัว)</option>
+                <option value="pets_ guaranteed">🐾 การันตีสัตว์เลี้ยง 7 ตัวในกอง</option>
+                <option value="sw_focus">🌪️ เน้นตัวละครใหม่ + สัตว์เลี้ยง</option>
+              </select>
+            </div>
+            <button class="btn" id="btnSolo">🏁 เริ่มการแข่งขันแคมเปญ 4 เลก</button>
+          </div>
+          <div class="full panel pad" style="display:flex;flex-direction:column;gap:8px">
+            <div class="ttl">🌐 โหมดออนไลน์ P2P แท้ (REAL ONLINE P2P)</div>
+            <div class="menu-grid">
+              <button class="btn aq" id="btnCreate">➕ สร้างห้องแข่งขัน</button>
+              <button class="btn sec" id="btnJoinForm">🔑 เข้าร่วมด้วยรหัส</button>
+            </div>
+            <div id="joinForm" style="display:none;gap:7px;flex-direction:column">
+              <input id="inCode" maxlength="5" placeholder="รหัสห้อง 5 ตัวอักษร" style="text-transform:uppercase;letter-spacing:.3em;text-align:center">
+              <button class="btn rs" id="btnJoin">เข้าร่วมห้อง</button>
+            </div>
+            <div class="hint" id="netHint">โฮสต์ตัดสินสถานะหลัก · ซิงก์ครบทั้ง 71 ตัวละคร · รองรับเชื่อมต่อกลับอัตโนมัติ</div>
+          </div>
+          <button class="btn sec full" id="btnCodex">📚 คลังนักวิ่งทั้ง 71 ตัว & สถิติการใช้งาน</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LOBBY ===== -->
+    <section class="screen" id="sc-lobby">
+      <div class="panel pad" style="text-align:center">
+        <div class="eyebrow">Aetherium P2P Room Code</div>
+        <div class="codebox" id="lobbyCode">-----</div>
+        <div style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:6px">
+          <button class="btn sec sm" id="btnCopyCode">📋 คัดลอกรหัสห้อง</button>
+          <button class="btn sec sm" id="btnCopyLink">🔗 คัดลอกลิงก์เชิญเพื่อน</button>
+        </div>
+      </div>
+      <div class="panel plist sc-y" id="lobbyList" style="flex:1"></div>
+      <div class="panel pad bar">
+        <span class="hint" id="lobbyHint">รอผู้เล่น…</span><span class="spacer"></span>
+        <button class="btn" id="btnStartGame" style="display:none">🚦 เริ่มแคมเปญ 4 เลก</button>
+      </div>
+    </section>
+
+    <!-- ===== DRAFT ===== -->
+    <section class="screen" id="sc-draft">
+      <div class="panel pad hdr">
+        <div>
+          <div class="eyebrow">Phase 01 · Sovereign Draft</div>
+          <div class="ttl">📜 ดราฟต์นักวิ่งเข้าทีม (คนละ 4 ตัว)</div>
+        </div>
+        <div class="bar">
+          <span class="chip" id="draftCount">—</span>
+          <span class="chip" id="draftTurn">—</span>
+        </div>
+      </div>
+      <div class="panel filter-bar">
+        <input id="draftSearch" placeholder="🔍 ค้นหาชื่อนักวิ่ง หรือความสามารถ…">
+        <div class="filter-tabs" id="draftTabs">
+          <button class="ftab active" data-cat="all">ทั้งหมด</button>
+          <button class="ftab" data-cat="pet">🐾 สัตว์เลี้ยง (7)</button>
+          <button class="ftab" data-cat="sw">🌪️ สายลมใหม่ (36)</button>
+          <button class="ftab" data-cat="orig">🏛️ ตำนานดั้งเดิม (28)</button>
+        </div>
+      </div>
+      <div class="panel pad sc-y" id="draftPool"><div class="grid-cards" id="draftGrid"></div></div>
+      <div class="panel teamstrip sc-x" id="draftTeams"></div>
+    </section>
+
+    <!-- ===== SELECT ===== -->
+    <section class="screen" id="sc-select">
+      <div class="panel pad hdr">
+        <div>
+          <div class="eyebrow">Phase 02 · Secret Deployment</div>
+          <div class="ttl">🤫 เลือกนักวิ่งลงสนามแบบลับ</div>
+        </div>
+        <div class="bar">
+          <span class="chip" id="selInfo">—</span>
+          <span class="chip">🔒 เปิดเผยพร้อมกันเมื่อทุกคนกดยืนยัน</span>
+        </div>
+      </div>
+      <div class="panel" id="selPool" style="display:grid"></div>
+      <div class="panel actionbar">
+        <button class="btn big" id="btnLockPick" disabled>✅ ยืนยันนักวิ่งลงเลกนี้</button>
+        <div class="selstatus sc-x" id="selStatus" style="flex:1"></div>
+        <span class="hint" id="selMsg"></span>
+      </div>
+    </section>
+
+    <!-- ===== REVEAL ===== -->
+    <section class="screen" id="sc-reveal">
+      <div class="panel pad" style="text-align:center">
+        <div class="eyebrow">Simultaneous Gate Reveal</div>
+        <div class="ttl">✨ เปิดตัวนักวิ่งประจำเลกพร้อมกัน!</div>
+      </div>
+      <div class="panel revealgrid sc-y" id="revealGrid"></div>
+    </section>
+
+    <!-- ===== RACE ===== -->
+    <section class="screen" id="sc-race">
+      <div class="race-top">
+        <span class="chip" id="raceTrackType">🛸 วงแหวนอีเทอร์หลวง</span>
+        <button class="btn sec sm" id="btnCamToggle" title="สลับมุมกล้อง">🎥 มุมมอง: เต็มสนาม</button>
+        <div class="turnstrip sc-x" id="turnStrip"></div>
+      </div>
+      <div class="panel" id="boardWrap">
+        <div id="board">
+          <svg class="trackpath" viewBox="0 0 5 5" preserveAspectRatio="none">
+            <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4AEFB8"/><stop offset="34%" stop-color="#38E2F7"/>
+              <stop offset="68%" stop-color="#9E7BFF"/><stop offset="100%" stop-color="#F6C453"/>
+            </linearGradient></defs>
+            <polyline class="p-outer" id="pOuter" points=""></polyline>
+            <polyline class="p-mid" id="pMid" points=""></polyline>
+            <polyline class="p-flow" id="pFlow" points=""></polyline>
+          </svg>
+          <div class="cells" id="cells"></div>
+          <div class="toks" id="toks"></div>
+          <div class="skillcast" id="skillCast"></div>
+        </div>
+      </div>
+      <div class="panel pgrid" id="playerGrid"></div>
+      <div class="panel actionbar">
+        <div class="die" id="dieBox">🎲</div>
+        <div style="display:flex;flex-direction:column;min-width:0;flex:1">
+          <span id="phaseMsg">เตรียมพร้อม…</span>
+          <span id="logline"></span>
+        </div>
+        <div id="actBtns" class="sc-x"></div>
+      </div>
+    </section>
+
+    <!-- ===== RESULT ===== -->
+    <section class="screen" id="sc-result">
+      <div class="panel pad" style="text-align:center">
+        <div class="eyebrow">Aetherium Grand Prix Standings</div>
+        <div class="ttl" id="resTitle">🏅 ผลการแข่งขัน</div>
+        <div class="dim" id="resSub"></div>
+      </div>
+      <div class="panel podium sc-y" id="resBody" style="flex:1"></div>
+      <div class="panel actionbar" style="justify-content:center">
+        <button class="btn" id="btnNextRace">▶️ ไปเลกถัดไป</button>
+        <button class="btn sec" id="btnBackMenu" style="display:none">🏠 กลับเมนูหลัก</button>
+        <span class="hint" id="resHint"></span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ===== RULES MODAL ===== -->
+<div class="modal" id="rulesModal">
+  <div class="box panel lift">
+    <div class="hdr"><div class="ttl">📖 กติกา อีเธอเรียม เดอร์บี้ (Aetherium Derby)</div><button class="iconbtn" id="btnCloseRules">✕</button></div>
+    <div class="sc-y" style="line-height:1.65;font-size:.92em">
+      <h3>1) โลกและการแข่งขัน 4 เลก</h3>
+      <p>ผู้เล่น 2–6 คน แข่งขัน <b>4 เลก</b> บนสนาม 24 ช่อง (เลก 1 & 3: <b>วงแหวนอีเทอร์หลวง</b> · เลก 2 & 4: <b>หุบเขาพายุแปรปรวน</b> ซึ่งมีช่องลูกศร ➡️/⬅️, ช่องสะดุด 💥 และดาว ⭐ +1 แต้ม) ผู้มีคะแนนรวมสูงสุดหลังจบเลก 4 คือแชมป์</p>
+      <h3>2) การดราฟต์ & เลือกนักวิ่งลับ</h3>
+      <p>เริ่มเกมด้วยการดราฟต์แบบงูเลื้อย (1→N→N→1) จนได้ทีมละ <b>4 ตัว</b> ก่อนเริ่มแต่ละเลก ทุกคนเลือกนักวิ่งแบบปิดแล้วเปิดพร้อมกัน นักวิ่งแต่ละตัวใช้ลงสนามได้ 1 เลก (ยกเว้นความสามารถพิเศษระบุให้กลับมาใช้ซ้ำได้)</p>
+      <h3>3) ลำดับการทำงานของความสามารถ (Deterministic Ability Queue)</h3>
+      <p>เริ่มตา (Start of Turn) → ก่อนทอยเต๋า/แทนการทอย (Pre-Roll) → ทอยเต๋าและดัดแปลงผลเต๋า (Roll / Reroll / Match) → คำนวณระยะเดินหลัก (Main Move) → ผลระหว่างวิ่งผ่าน (On Pass) → ผลเมื่อหยุดช่องเดียวกัน (On Stop/Share) → ช่องพิเศษของสนาม (Track Space) → ผลจบตา (End of Turn)</p>
+      <h3>4) สถานะพิเศษ</h3>
+      <p><b>สะดุดล้ม (Tripped):</b> ตาถัดไปใช้ไปกับการลุกขึ้นยืน (ไม่ทอยเดินหลัก) · <b>คัดออก (Eliminated):</b> ออกจากเลกนั้นทันที แต่คะแนนที่เก็บไว้ยังอยู่ครบ</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CODEX & STATS MODAL ===== -->
+<div class="modal" id="codexModal">
+  <div class="box panel lift">
+    <div class="hdr">
+      <div class="ttl">📚 สารานุกรมนักวิ่งทั้ง 71 ตัว & สถิติ</div>
+      <div class="bar">
+        <button class="btn sec sm" id="btnTabRoster">🃏 การ์ดนักวิ่ง (71)</button>
+        <button class="btn sec sm" id="btnTabMap">🧭 ตารางเทียบความสามารถ (36+7)</button>
+        <button class="iconbtn" id="btnCloseCodex">✕</button>
+      </div>
+    </div>
+    <div id="codexFilterWrap" class="filter-bar panel">
+      <input id="codexSearch" placeholder="🔍 ค้นหาชื่อ, ความสามารถ, หรือประเภท…">
+      <div class="filter-tabs" id="codexTabs">
+        <button class="ftab active" data-cat="all">ทั้งหมด (71)</button>
+        <button class="ftab" data-cat="pet">🐾 สัตว์เลี้ยง (7)</button>
+        <button class="ftab" data-cat="sw">🌪️ สายลมใหม่ (36)</button>
+        <button class="ftab" data-cat="orig">🏛️ ดั้งเดิม (28)</button>
+      </div>
+      <select id="codexTypeFilter">
+        <option value="all">ทุกสายความสามารถ</option>
+        <option value="speed">⚡ ความเร็ว/เร่งสปีด</option>
+        <option value="warp">🔮 วาร์ป/สลับตำแหน่ง</option>
+        <option value="disrupt">💥 ปั่นป่วน/โจมตี</option>
+        <option value="score">⭐ ทำแต้ม/กลยุทธ์</option>
+        <option value="dice">🎲 ควบคุมเต๋า/คัดลอก</option>
+      </select>
+    </div>
+    <div class="sc-y" id="codexRosterView" style="flex:1"><div class="grid-cards" id="codexGrid"></div></div>
+    <div class="sc-y" id="codexMapView" style="flex:1;display:none"></div>
+  </div>
+</div>
+
+<!-- ===== CHARACTER DETAIL MODAL ===== -->
+<div class="modal" id="detailModal">
+  <div class="box panel lift" style="max-width:520px">
+    <div class="hdr"><div class="ttl" id="detTitle">ข้อมูลนักวิ่ง</div><button class="iconbtn" id="btnCloseDetail">✕</button></div>
+    <div id="detBody" class="sc-y" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+</div>
+
+<!-- ===== SETTINGS MODAL ===== -->
+<div class="modal" id="settingsModal">
+  <div class="box panel lift" style="max-width:440px">
+    <div class="hdr"><div class="ttl">⚙️ ตั้งค่าระบบและการแสดงผล</div><button class="iconbtn" id="btnCloseSettings">✕</button></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <label class="bar"><input type="checkbox" id="chkFastAnim" style="width:20px;height:20px"> <span>⚡ โหมดอนิเมชันความเร็วสูง (Fast Race Animation)</span></label>
+      <label class="bar"><input type="checkbox" id="chkReducedMotion" style="width:20px;height:20px"> <span>🌿 ลดการเคลื่อนไหวพื้นหลัง (Reduced Motion)</span></label>
+      <label class="bar"><input type="checkbox" id="chkAutoCam" style="width:20px;height:20px"> <span>🎥 กล้องซูมตามผู้เล่นอัตโนมัติ (Follow Camera)</span></label>
+      <hr style="border-color:var(--ring)">
+      <div class="bar" style="justify-content:space-between">
+        <span class="hint">ล้างสถิติการใช้งานตัวละคร (ไม่ลบตัวละคร)</span>
+        <button class="btn rs sm" id="btnResetStats">รีเซ็ตสถิติ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RACE LOG MODAL ===== -->
+<div class="modal" id="logModal">
+  <div class="box panel lift" style="max-width:540px">
+    <div class="hdr"><div class="ttl">📜 บันทึกเหตุการณ์การแข่งขัน (Race History)</div><button class="iconbtn" id="btnCloseLog">✕</button></div>
+    <div id="logHistoryList" class="sc-y" style="flex:1;display:flex;flex-direction:column;gap:5px;font-size:.86em"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+(function(){
+/* ========== ERROR & UTILS ========== */
+function showErr(m){try{var t=document.getElementById('errText');if(t)t.textContent=String(m).slice(0,400);
+  var p=document.getElementById('errPanel');if(p)p.classList.add('show');}catch(e){}}
+window.addEventListener('error',function(e){showErr('ข้อผิดพลาด: '+(e.message||e));});
+window.addEventListener('unhandledrejection',function(e){showErr('ข้อผิดพลาด: '+((e.reason&&e.reason.message)||e.reason));});
+function guard(fn,l){return function(){try{return fn.apply(this,arguments);}catch(e){showErr((l||'')+' '+(e&&e.message||e));console.error(e);}};}
+function $(id){return document.getElementById(id);}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+var CFG={fast:false,reduced:false,camFollow:false,aiDiff:'tactical',poolMode:'all'};
+function sleep(ms){return new Promise(function(r){setTimeout(r,CFG.fast?Math.max(40,Math.round(ms*0.42)):ms);});}
+function ri(n){return Math.floor(Math.random()*n);}
+function pick(a){return a[ri(a.length)];}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=ri(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);
+  t._t=setTimeout(function(){t.classList.remove('show');},2300);}
+
+/* ========== AUDIO ========== */
+var AU={ctx:null,gain:null,music:true,sfx:true,timer:null,step:0,
+ unlock:function(){try{
+   if(!this.ctx){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+     this.ctx=new C();this.gain=this.ctx.createGain();this.gain.gain.value=.48;this.gain.connect(this.ctx.destination);}
+   if(this.ctx.state==='suspended')this.ctx.resume();
+   if(this.music&&!this.timer)this.startMusic();}catch(e){}},
+ tone:function(f,d,ty,v,dl){try{if(!this.ctx||!this.gain)return;
+   var t=this.ctx.currentTime+(dl||0),o=this.ctx.createOscillator(),g=this.ctx.createGain();
+   o.type=ty||'sine';o.frequency.setValueAtTime(f,t);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.15,t+.02);
+   g.gain.exponentialRampToValueAtTime(.0001,t+d);
+   o.connect(g);g.connect(this.gain);o.start(t);o.stop(t+d+.05);}catch(e){}},
+ s:function(k){if(!this.sfx||!this.ctx)return;try{switch(k){
+   case 'click':this.tone(720,.06,'triangle',.12);break;
+   case 'roll':this.tone(320,.05,'square',.1);this.tone(460,.05,'square',.1,.05);this.tone(620,.07,'square',.1,.1);break;
+   case 'run':this.tone(280,.05,'sine',.09);this.tone(360,.05,'sine',.09,.06);break;
+   case 'ability':this.tone(880,.11,'triangle',.15);this.tone(1320,.14,'triangle',.12,.07);break;
+   case 'bad':this.tone(220,.18,'sawtooth',.12);this.tone(145,.24,'sawtooth',.1,.09);break;
+   case 'reveal':this.tone(523,.09,'triangle',.14);this.tone(659,.09,'triangle',.14,.08);this.tone(784,.16,'triangle',.14,.16);break;
+   case 'finish':[523,659,784,1046].forEach(function(f,i){AU.tone(f,.17,'triangle',.16,i*.08);});break;
+   case 'victory':[523,659,784,1046,1318].forEach(function(f,i){AU.tone(f,.28,'triangle',.18,i*.12);});break;
+   case 'star':this.tone(1280,.09,'sine',.15);this.tone(1760,.12,'sine',.12,.07);break;}}catch(e){}},
+ startMusic:function(){var self=this;if(!this.ctx)return;if(this.timer)clearInterval(this.timer);
+   var bass=[73.4,73.4,98,110,130.8,110,98,82.4],mel=[440,523,587,523,659,587,523,440,392,440,523,587];
+   this.step=0;
+   this.timer=setInterval(function(){if(!self.music||!self.ctx)return;var s=self.step++;
+     self.tone(bass[s%bass.length],.32,'triangle',.075);
+     if(s%2===0)self.tone(mel[Math.floor(s/2)%mel.length],.24,'sine',.05);},290);},
+ stopMusic:function(){if(this.timer){clearInterval(this.timer);this.timer=null;}}};
+
+/* ========== PARTICLES ========== */
+(function(){var h=$('parts'),c=['#38E2F7','#FF568E','#F6C453','#4AEFB8','#9E7BFF'];
+ for(var i=0;i<22;i++){var p=el('div','bg-mote');
+  p.style.left=(Math.random()*100)+'%';p.style.bottom=(-10-Math.random()*20)+'%';
+  p.style.background=pick(c);p.style.animationDuration=(9+Math.random()*13)+'s';
+  p.style.animationDelay=(Math.random()*11)+'s';
+  var s=(3+Math.random()*5)+'px';p.style.width=s;p.style.height=s;h.appendChild(p);}})();
+function fireworks(n){var cols=['#F6C453','#FF568E','#38E2F7','#4AEFB8','#9E7BFF','#fff'];
+ for(var k=0;k<(n||6);k++){(function(k){setTimeout(function(){
+  var cx=10+Math.random()*80,cy=12+Math.random()*45;
+  for(var i=0;i<16;i++){var d=el('div','fw'),a=(Math.PI*2/16)*i,r=55+Math.random()*90;
+   d.style.left=cx+'vw';d.style.top=cy+'vh';d.style.background=pick(cols);
+   d.style.setProperty('--dx',(Math.cos(a)*r)+'px');d.style.setProperty('--dy',(Math.sin(a)*r)+'px');
+   document.body.appendChild(d);setTimeout(function(){d.remove();},1450);}},k*260);})(k);}}
+
+/* ========== COMPLETE 71-CHARACTER DATABASE ========== */
+var GOAL=24,COLS=5;
+var CH={
+ /* --- 1. PRESERVED 28 EXISTING CHARACTERS (100% INTACT) --- */
+ runner:{n:'นักวิ่งสายฟ้า',i:'⚡',r:6,c:'#F7C85C',cat:'orig',tp:'speed',tm:'ขณะคำนวณระยะเดินหลัก',lm:'ติดตัวทุกตา',d:'การเคลื่อนที่หลัก +1 ช่องเสมอ'},
+ golem:{n:'โกเลมศิลา',i:'🗿',r:6,c:'#B9A88A',cat:'orig',tp:'speed',tm:'แทนการทอยเต๋า & ติดตัว',lm:'ติดตัวทุกตา',d:'ไม่ทอยเต๋า เดิน 3 ช่องเสมอ และไม่ได้รับผลจากความสามารถของผู้อื่น'},
+ assassin:{n:'นักฆ่าเงา',i:'🗡️',r:8,c:'#FF5C92',cat:'orig',tp:'disrupt',tm:'เมื่อหยุดช่องเดียวกับคนอื่น',lm:'ไม่จำกัด',d:'ถ้าหยุดที่ช่องเดียวกับนักวิ่งคนอื่น ส่งคนนั้นกลับจุดเริ่มต้น'},
+ wizard:{n:'จอมเวทมนตร์',i:'🔮',r:9,c:'#A879FF',cat:'orig',tp:'warp',tm:'ก่อนทอยเต๋า (เลือกใช้แทนเดิน)',lm:'ใช้ได้ทุกตาที่มีคนอยู่หน้า',d:'แทนการเดิน อาจสลับตำแหน่งกับนักวิ่งที่อยู่ข้างหน้าคนใดก็ได้'},
+ thief:{n:'โจรฉกไว',i:'🥷',r:7,c:'#8AA0FF',cat:'orig',tp:'disrupt',tm:'เมื่อวิ่งผ่านนักวิ่งคนอื่น',lm:'ไม่จำกัด',d:'นักวิ่งทุกคนที่ถูกวิ่งผ่าน ถอยหลัง 1 ช่อง'},
+ giant:{n:'ยักษ์ทุบภูผา',i:'👹',r:7,c:'#FF7A4D',cat:'orig',tp:'disrupt',tm:'เมื่อหยุดช่องเดียวกับคนอื่น',lm:'ไม่จำกัด',d:'นักวิ่งที่อยู่ในช่องที่หยุด ถูกผลักถอย 3 ช่อง'},
+ ninja:{n:'นินจาสายลม',i:'🌀',r:7,c:'#49D8F7',cat:'orig',tp:'speed',tm:'หลังทอยลูกเต๋า (เลขคี่)',lm:'ติดตัวทุกตา',d:'ถ้าแต้มเต๋าเป็นเลขคี่ เดินเป็นสองเท่า'},
+ princess:{n:'เจ้าหญิงเสน่ห์',i:'👑',r:8,c:'#FF9EC7',cat:'orig',tp:'disrupt',tm:'หลังเดินจบ',lm:'ติดตัวทุกตา',d:'หลังเดิน ดึงนักวิ่งที่อยู่ข้างหน้าไม่เกิน 3 ช่อง กลับมาอยู่ช่องเดียวกับเธอ'},
+ dragon:{n:'มังกรเพลิง',i:'🐉',r:8,c:'#FF4D3D',cat:'orig',tp:'disrupt',tm:'หลังเดินจบ',lm:'ติดตัวทุกตา',d:'เมื่อจบการเดิน นักวิ่งทุกคนในระยะ 2 ช่อง ถูกผลักถอย 2 ช่อง'},
+ gambler:{n:'นักพนันเสี่ยงโชค',i:'🎲',r:7,c:'#F7C85C',cat:'orig',tp:'dice',tm:'ขณะทอยลูกเต๋า',lm:'ติดตัวทุกตา',d:'ทอยเต๋า 2 ลูก เลือกใช้ 1 ลูก ถ้าออกแต้มเท่ากันให้เดินผลรวม'},
+ dwarf:{n:'คนแคระขุดทอง',i:'⛏️',r:6,c:'#D2A24C',cat:'orig',tp:'speed',tm:'หลังทอยลูกเต๋า (แต้ม 1-2)',lm:'ติดตัวทุกตา',d:'เดินอย่างน้อย 3 ช่องเสมอ'},
+ fairy:{n:'นางฟ้าจอมซน',i:'🧚',r:8,c:'#9CFFD8',cat:'orig',tp:'disrupt',tm:'หลังเดินจบ (เลือกเป้าหมาย)',lm:'ติดตัวทุกตา',d:'หลังเดิน อาจเสกให้นักวิ่งคนใดคนหนึ่งถอยหลัง 3 ช่อง'},
+ priest:{n:'นักบวชแห่งแสง',i:'✨',r:8,c:'#FFF3B0',cat:'orig',tp:'speed',tm:'หลังทอยลูกเต๋า',lm:'ติดตัวทุกตา',d:'+1 ช่อง ต่อนักวิ่ง 1 คนที่อยู่ข้างหน้าตน'},
+ vampire:{n:'แวมไพร์ดูดพลัง',i:'🧛',r:7,c:'#E05A74',cat:'orig',tp:'speed',tm:'เมื่อวิ่งผ่านนักวิ่งคนอื่น',lm:'ติดตัวทุกตา',d:'+1 ช่อง ต่อนักวิ่ง 1 คนที่วิ่งผ่าน'},
+ ghost:{n:'ผีล่องหน',i:'👻',r:6,c:'#DFE7FF',cat:'orig',tp:'speed',tm:'หลังทอยเต๋า & ติดตัว',lm:'ติดตัวทุกตา',d:'ไม่ได้รับผลจากความสามารถของผู้อื่น และถ้าทอยได้ 1 ให้เดิน 6 แทน'},
+ merchant:{n:'พ่อค้าเร่',i:'💰',r:7,c:'#FFC861',cat:'orig',tp:'speed',tm:'เริ่มตา & หลังทอยเต๋า',lm:'สูงสุด 3 เหรียญ/ตา',d:'เริ่มด้วย 5 เหรียญ รับ 1 เหรียญทุกตา จ่ายเหรียญเพื่อเดินเพิ่ม 1 ช่อง/เหรียญ (สูงสุด 3)'},
+ egg:{n:'ไข่ปริศนา',i:'🥚',r:6,c:'#FFECCB',cat:'orig',tp:'dice',tm:'เริ่มตาแรกของตน',lm:'1 ครั้งต่อเลก',d:'ความสามารถเป็นความลับจากทุกคนรวมถึงเจ้าของ จะฟักในตาแรกแล้วเปิดเผย'},
+ rabbit:{n:'กระต่ายพุ่งทะยาน',i:'🐇',r:8,c:'#FFD9EE',cat:'orig',tp:'speed',tm:'หลังทอยลูกเต๋า',lm:'ติดตัวทุกตา',d:'เดินเป็นสองเท่า แต่ถ้าทอยได้ 1 จะสะดุดล้มทันที'},
+ turtle:{n:'เต่าเกราะเพชร',i:'🐢',r:6,c:'#5BE9B9',cat:'orig',tp:'disrupt',tm:'แทนการทอย & เมื่อมีคนหยุดทับ',lm:'ติดตัวทุกตา',d:'เดิน 4 ช่องเสมอ และใครที่หยุดช่องเดียวกันจะสะดุดล้ม'},
+ alchemist:{n:'นักแปรธาตุ',i:'⚗️',r:7,c:'#9CFFB0',cat:'orig',tp:'dice',tm:'เริ่มตาของตน',lm:'เปลี่ยนตามผู้นำทุกตา',d:'ในตาของตน ลอกความสามารถของนักวิ่งที่เป็นผู้นำอันดับ 1'},
+ sylph:{n:'ภูตสายลม',i:'🍃',r:8,c:'#B6FFCF',cat:'orig',tp:'speed',tm:'หลังทอยลูกเต๋า (ออก 5 หรือ 6)',lm:'สูงสุด 5 ครั้งซ้อน',d:'ถ้าทอยได้ 5 หรือ 6 ให้ทอยซ้ำแล้วบวกเพิ่ม (ต่อเนื่องได้)'},
+ knight:{n:'อัศวินเหล็กกล้า',i:'🛡️',r:7,c:'#B7C7E0',cat:'orig',tp:'speed',tm:'หลังทอยเต๋า & ป้องกันถอยหลัง',lm:'ติดตัวทุกตา',d:'ไม่ถูกผลักถอยหลังจากความสามารถใด ๆ และ +2 ช่องเมื่ออยู่อันดับสุดท้าย'},
+ werewolf:{n:'มนุษย์หมาป่า',i:'🐺',r:7,c:'#9A8AB5',cat:'orig',tp:'speed',tm:'หลังทอยลูกเต๋า (เลขคู่)',lm:'ติดตัวทุกตา',d:'ถ้าแต้มเต๋าเป็นเลขคู่ เดินเป็นสองเท่า'},
+ icegiant:{n:'ยักษ์น้ำแข็ง',i:'❄️',r:8,c:'#A8ECFF',cat:'orig',tp:'disrupt',tm:'เมื่อวิ่งผ่านหรือหยุดทับ',lm:'ติดตัวทุกตา',d:'นักวิ่งที่ถูกวิ่งผ่านหรือถูกหยุดทับ จะถูกแช่แข็งจนสะดุดล้ม'},
+ storm:{n:'จอมพายุ',i:'🌩️',r:7,c:'#8FD0FF',cat:'orig',tp:'disrupt',tm:'เมื่อจบตาของตน',lm:'ติดตัวทุกตา',d:'เมื่อจบตาของตน ผู้นำอันดับ 1 ถูกฟ้าผ่าถอย 1 ช่อง'},
+ pirate:{n:'โจรสลัดเวหา',i:'🏴‍☠️',r:6,c:'#C9B8A0',cat:'orig',tp:'warp',tm:'ก่อนทอยเต๋า (เลือกใช้แทนเดิน)',lm:'ใช้ได้เมื่อมีคนอยู่หน้า',d:'แทนการเดิน อาจสลับตำแหน่งกับนักวิ่งข้างหน้าที่ใกล้ที่สุด'},
+ treant:{n:'ทรีแอนท์โบราณ',i:'🌳',r:7,c:'#8FD97A',cat:'orig',tp:'speed',tm:'ขณะคำนวณระยะเดินหลัก',lm:'ติดตัวทุกตา',d:'ตาแรกเดิน 2 ช่อง และเพิ่มขึ้นตาละ 1 ช่อง (2,3,4,5,…)'},
+ bee:{n:'ผึ้งยักษ์',i:'🐝',r:6,c:'#FFE066',cat:'orig',tp:'speed',tm:'เมื่อหยุดช่องที่มีนักวิ่งอื่น',lm:'ติดตัวทุกตา',d:'ถ้าเดินจบในช่องที่มีนักวิ่งคนอื่น ได้เดินต่ออีก 2 ช่อง'},
+
+ /* --- 2. ALL 36 SECOND WIND ABILITY-INSPIRED CHARACTERS (1-TO-1 MAPPED) --- */
+ sw_fang:{n:'เขี้ยวทมิฬ น็อกซ์',i:'🦇',r:8,c:'#FF477E',cat:'sw',ref:'1. Bite Mark',ver:'Verified (Second Wind Official Overview)',tp:'disrupt',tm:'เมื่อเดินหลัก 4 ช่องพอดีและวิ่งผ่าน',lm:'ติดตัวทุกตา',d:'ถ้าการเดินหลักเท่ากับ 4 ช่องพอดี นักวิ่งคนแรกที่วิ่งผ่านจะถูกกัดกลายเป็นเขี้ยวทมิฬ (และหากถูกกัดซ้ำจะถูกคัดออก)'},
+ sw_blunder:{n:'หมาจักรกล พลาดพลั้ง',i:'⚙️',r:7,c:'#FFB74D',cat:'sw',ref:'2. Blunderdog',ver:'Verified (Provisional numeric tuning: x2 when last, -1 when 1st)',tp:'speed',tm:'หลังทอยลูกเต๋าตามอันดับ',lm:'ติดตัวทุกตา',d:'ถ้าอยู่อันดับสุดท้าย เดินเป็น 2 เท่า แต่ถ้าอยู่อันดับ 1 เดินลดลง 1 ช่อง (ขั้นต่ำ 1)'},
+ sw_cheetah:{n:'เสือชีตาห์ กลลวง',i:'🐆',r:8,c:'#FFD166',cat:'sw',ref:'3. Cheatah',ver:'Verified (Secret movement value selection)',tp:'dice',tm:'แทนการทอยลูกเต๋าปกติ',lm:'ติดตัวทุกตา',d:'เลือกแต้มเดินลับ (2–5) แทนการทอยเต๋า หากไม่ตรงกับแต้มสุ่มสกัดกั้น จะได้เดินแต้มนั้น +1 ช่องทันที'},
+ sw_critic:{n:'นักวิจารณ์ ปากจัด',i:'🧐',r:7,c:'#B388FF',cat:'sw',ref:'4. Critic',ver:'Verified (Interfering with rolls)',tp:'disrupt',tm:'หลังเดินจบ & รบกวนคู่แข่งข้างหน้า',lm:'ติดตัวทุกตา',d:'วิจารณ์นักวิ่งข้างหน้าที่ใกล้ที่สุดให้เสียสมาธิ ถอยหลัง 2 ช่อง และตัวเองได้เดินเพิ่ม +1 ช่อง'},
+ sw_diva:{n:'ดีว่า ดาราจรัสฟ้า',i:'💃',r:8,c:'#FF80AB',cat:'sw',ref:'5. Diva',ver:'Verified (Swapping relative position)',tp:'warp',tm:'ก่อนทอยเต๋า (เมื่อตามหลังไม่เกิน 4 ช่อง)',lm:'ใช้ได้ทุกตาที่เข้าเงื่อนไข',d:'แทนการทอยเต๋า อาจสลับตำแหน่งกับนักวิ่งที่อยู่ข้างหน้าในระยะไม่เกิน 4 ช่อง แล้วบังคับให้คนนั้นถอยอีก 1 ช่อง'},
+ sw_doppel:{n:'จอมโจร เงาแฝด',i:'🎭',r:8,c:'#80DEEA',cat:'sw',ref:'6. Doppelgängster',ver:'Verified (Acquiring/copying another racer ability)',tp:'dice',tm:'เริ่มตา (เลือกคัดลอกนักวิ่งในสนาม)',lm:'เปลี่ยนร่างได้ทุกตา',d:'เมื่อเริ่มตา คัดลอกความสามารถของนักวิ่งที่มีระยะห่างใกล้ตัวเองที่สุดมาใช้ในตานั้น'},
+ sw_gloth:{n:'สลอธทองคำ ผู้เนิบช้า',i:'🦥',r:7,c:'#A5D6A7',cat:'sw',ref:'7. Gloth',ver:'Verified (Gaining points from last place)',tp:'score',tm:'เมื่อจบตาของตน',lm:'สูงสุด 4 แต้มต่อเลก',d:'หากจบตาแล้วยังอยู่อันดับสุดท้ายของสนาม จะได้รับ ⭐ +1 คะแนนทันที'},
+ sw_hogknight:{n:'อัศวินหมูป่า ศึกประจัญบาน',i:'🐗',r:8,c:'#FFAB91',cat:'sw',ref:'8. Hog Knight',ver:'Verified (Riding a mount that changes ownership)',tp:'speed',tm:'หลังทอยเต๋า & เมื่อหยุดทับกัน',lm:'ติดตัวตามสถานะพาหนะ',d:'เริ่มเลกพร้อมพาหนะหมูป่า (+2 ช่องทุกตา) แต่ถ้าหยุดช่องเดียวกับใคร คนนั้นจะแย่งหมูป่าไปขี่แทน!'},
+ sw_hopfrog:{n:'กบกระโดด ข้ามมิติ',i:'🐸',r:7,c:'#69F0AE',cat:'sw',ref:'9. Hopfrog',ver:'Verified (Leapfrog chaining + extra turn on 2nd)',tp:'speed',tm:'เมื่อหยุดช่องที่มีคนอื่น & จบอันดับ 2',lm:'ชิ่งสูงสุด 4 ครั้ง/ตา',d:'ทุกครั้งที่หยุดทับนักวิ่งคนอื่น จะกระโดดข้ามไปข้างหน้าอีก +2 ช่องต่อเนื่อง และหากเข้าเส้นชัยอันดับ 2 ได้โบนัส +1 แต้ม'},
+ sw_hotel:{n:'ปราสาทเคลื่อนที่ แกรนด์โฮเทล',i:'🏰',r:7,c:'#FFE082',cat:'sw',ref:'10. Hotel',ver:'Verified (Charging fee or tripping on shared space)',tp:'score',tm:'เมื่อหยุดช่องเดียวกัน',lm:'ติดตัวทุกตา',d:'เมื่อหยุดช่องเดียวกับนักวิ่งอื่น เก็บค่าที่พัก ⭐ +1 คะแนน และทำให้คนที่ไม่จ่ายค่าผ่านทางสะดุดล้ม'},
+ sw_icarus:{n:'อิคารัส ปีกสุริยัน',i:'🪽',r:9,c:'#FFCA28',cat:'sw',ref:'11. Icarus',ver:'Verified (Second Wind Official: large boost vs sunburn elimination risk)',tp:'speed',tm:'หลังทอยลูกเต๋า',lm:'ติดตัวทุกตา',d:'บินพุ่ง +4 ช่องทุกตา! แต่ถ้าทอยได้ 6 ขณะอยู่เกินครึ่งสนาม (ช่อง 14 ขึ้นไป) ปีกจะไหม้และสะดุดล้มแทนการเดิน'},
+ sw_kingtrip:{n:'ราชาสะดุด พสุธากัมปนาท',i:'👑',r:8,c:'#FF7043',cat:'sw',ref:'12. Kingtripper',ver:'Verified (Second Wind Official: limited-use mass move/trip)',tp:'disrupt',tm:'ก่อนทอยเต๋า (กดใช้สกิลไม้ตาย 1 ครั้ง)',lm:'1 ครั้งต่อเลก',d:'1 ครั้งต่อเลก: กระทืบพื้นส่งตัวเองพุ่งไปข้างหน้า +3 ช่อง และทำให้นักวิ่งทุกคนในระยะ 3 ช่องสะดุดล้มทั้งหมด!'},
+ sw_kraken:{n:'คราเคน เจ้าสมุทรลึก',i:'🦑',r:8,c:'#26C6DA',cat:'sw',ref:'13. Kraken',ver:'Verified (Second Wind Official: affecting the leader at start of turn)',tp:'disrupt',tm:'เมื่อเริ่มตาของตน',lm:'ติดตัวทุกตา',d:'เมื่อเริ่มตาของตน หนวดยักษ์จะดึงนักวิ่งที่เป็นผู้นำอันดับ 1 ถอยหลัง 2 ช่องทันที'},
+ sw_saboteur:{n:'สายลับ วินาศกรรม',i:'💣',r:7,c:'#EF5350',cat:'sw',ref:'14. Le Saboteur',ver:'Verified (Second Wind Official: sending opponents backward)',tp:'disrupt',tm:'หลังเดินจบ',lm:'ติดตัวทุกตา',d:'วางระเบิดควันส่งนักวิ่งทุกคนที่อยู่ข้างหน้าในระยะ 2 ช่อง ถอยหลังไป 3 ช่อง'},
+ sw_avatar:{n:'อวตาร แชมเปี้ยนอีเทอร์',i:'🌟',r:9,c:'#FFF176',cat:'sw',ref:'15. Magical Athlete',ver:'Verified (Second Wind Official: selecting outcome from 3 modes)',tp:'speed',tm:'หลังทอยเต๋า (เลือกโหมดพลัง)',lm:'เลือกได้ทุกตา',d:'หลังทอยเต๋า เลือกโหมดได้ 1 อย่าง: 1) พุ่ง +2 ช่อง · 2) รับ ⭐+1 แต้ม · 3) ผลักคนข้างหน้า 1 คนถอย 2 ช่อง'},
+ sw_mole:{n:'ตุ่นขุดอุโมงค์ ใต้พิภพ',i:'🦡',r:7,c:'#BCAAA4',cat:'sw',ref:'16. Mole',ver:'Verified (Second Wind Official: fixed distance under track condition)',tp:'speed',tm:'เมื่อช่องข้างหน้าว่างหรือไม่มีคนทับ',lm:'ติดตัวทุกตา',d:'หากช่องที่ยืนอยู่ไม่มีนักวิ่งคนอื่นอยู่ด้วย จะมุดอุโมงค์เดินคงที่ 5 ช่องเสมอโดยไม่สนแต้มเต๋าต่ำ'},
+ sw_diceguy:{n:'มิสเตอร์ไดซ์ จ้าวลูกเต๋า',i:'🎰',r:8,c:'#CE93D8',cat:'sw',ref:'17. Mr. Dice Guy',ver:'Verified (Second Wind Official: roll 3 dice, bonus on repeats)',tp:'dice',tm:'ขณะทอยลูกเต๋า (ทอย 3 ลูก)',lm:'ติดตัวทุกตา',d:'ทอยเต๋า 3 ลูก! เลือกใช้ลูกที่สูงที่สุด และถ้ามีลูกที่ออกแต้มซ้ำกัน จะได้เดินเป็นผลรวมของลูกที่ซ้ำกัน +2 ช่อง'},
+ sw_mush:{n:'ภูตเห็ด สปอร์กลายพันธุ์',i:'🍄',r:7,c:'#F48FB1',cat:'sw',ref:'18. Mush',ver:'Verified (Second Wind Official: acquire ability on specific roll)',tp:'dice',tm:'เมื่อทอยได้แต้มคี่ หรือหยุดทับ',lm:'ติดตัวทุกตา',d:'เมื่อทอยเต๋าได้เลขคี่ จะดูดซับความสามารถของนักวิ่งที่อยู่ใกล้ที่สุดมาใช้ และได้เดินเพิ่ม +2 ช่อง'},
+ sw_nemesis:{n:'เนเมซิส คู่อาฆาต',i:'⚔️',r:8,c:'#E57373',cat:'sw',ref:'19. Nemesis',ver:'Verified (Second Wind Official: matching rival roll)',tp:'speed',tm:'เมื่อเริ่มตาและหลังทอยเต๋า',lm:'ติดตัวทุกตา',d:'ล็อกเป้าผู้นำเป็นคู่อาฆาต หากแต้มเต๋าที่ทอยได้น้อยกว่าความต่างระยะทาง จะพุ่งไล่ตาม +3 ช่องทันที'},
+ sw_nepobaby:{n:'ทายาทอภิสิทธิ์ชน',i:'💎',r:8,c:'#80CBC4',cat:'sw',ref:'20. Nepo Baby',ver:'Verified (Second Wind Official: starting ahead at special location)',tp:'speed',tm:'เมื่อเริ่มเลกการแข่งขัน',lm:'1 ครั้งตอนเริ่มเลก',d:'ใช้อภิสิทธิ์เริ่มการแข่งขันที่ช่อง 4 ทันทีตั้งแต่ต้นเลก (แทนที่จะเริ่มที่ช่อง 0)'},
+ sw_null:{n:'นัล จอมผนึกสูญญากาศ',i:'🚫',r:8,c:'#90A4AE',cat:'sw',ref:'21. Null',ver:'Verified (Second Wind Official: suppressing abilities ahead)',tp:'disrupt',tm:'ติดตัว & หลังเดินจบ',lm:'ติดตัวทุกตา',d:'สนามพลังสูญญากาศ: ตัวเองไม่ถูกผลกระทบด้านลบใด ๆ และเมื่อจบตา นักวิ่งที่อยู่ข้างหน้าในระยะ 3 ช่องถูกลดระยะเดินลง 1 ช่อง'},
+ sw_overtaker:{n:'จอมแซง ทะลวงด่าน',i:'🏎️',r:8,c:'#4FC3F7',cat:'sw',ref:'22. Overtaker',ver:'Verified (Gaining movement based on racers ahead / passing)',tp:'speed',tm:'หลังทอยเต๋า & เมื่อวิ่งผ่าน',lm:'ติดตัวทุกตา',d:'ได้ระยะเดิน +1 ช่องต่อนักวิ่งที่อยู่ข้างหน้า (สูงสุด +3) และถ้าวิ่งแซงใครอย่างน้อย 1 คน จะพุ่งต่ออีก +1 ช่อง'},
+ sw_pooper:{n:'จอมกร่อย ล่มงานเลี้ยง',i:'🎉',r:7,c:'#BA68C8',cat:'sw',ref:'23. Party Pooper',ver:'Verified (Altering outcome on 6 or shared space)',tp:'disrupt',tm:'เมื่อจบตา',lm:'ติดตัวทุกตา',d:'ทำลายปาร์ตี้! เมื่อจบตา ช่องใดที่มีนักวิ่งรวมกลุ่มกันตั้งแต่ 2 คนขึ้นไป (ยกเว้นช่องตน) ทุกคนในช่องนั้นถอยหลัง 2 ช่อง'},
+ sw_penguin:{n:'เพนกวิน ไถลน้ำแข็ง',i:'🐧',r:7,c:'#81D4FA',cat:'sw',ref:'24. Penguin',ver:'Verified (Replacing normal tripping behavior with sliding)',tp:'speed',tm:'เมื่อถูกสั่งให้สะดุดล้ม หรือหลังทอยเต๋า',lm:'ติดตัวทุกตา',d:'ไม่เคยสะดุดล้ม! ทุกครั้งที่ควรจะสะดุดล้ม (จากช่องสะดุดหรือสกิล) จะไถลพุ่งไปข้างหน้า +3 ช่องแทนทันที!'},
+ sw_rerunner:{n:'นักวิ่งทวนเวลา รีรันเนอร์',i:'⏳',r:8,c:'#AED581',cat:'sw',ref:'25. Re-Runner',ver:'Verified (Returning as playable racer in a later race)',tp:'score',tm:'เมื่อจบเลกโดยไม่ได้อันดับ 1',lm:'คืนสิทธิ์ลงแข่งซ้ำได้ 1 ครั้ง',d:'เดิน +1 ช่องทุกตา และหากจบเลกนี้โดยไม่ได้อันดับ 1 เขาจะไม่ถูกนับว่าใช้ไปแล้ว (สามารถเลือกกลับมาลงแข่งในเลกถัดไปได้อีก!)'},
+ sw_showoff:{n:'จอมอวดดี ท้าพนัน',i:'🕶️',r:8,c:'#FFD54F',cat:'sw',ref:'26. Show-Off',ver:'Verified (Repeatedly rolling with risk of losing movement)',tp:'dice',tm:'หลังทอยเต๋า (เลือกทอยเบิ้ลเสี่ยงดวง)',lm:'เลือกได้ทุกตา',d:'หลังทอยเต๋า เลือก "อวดดี" ทอยเต๋าเพิ่มอีก 1 ลูกได้: ถ้าออก 2–6 นำแต้มมาบวกเพิ่มทั้งหมด แต่ถ้าออก 1 จะเสียการเดินตานั้น!'},
+ sw_soulmate:{n:'โซลเมท คู่แท้ผูกวิญญาณ',i:'💞',r:8,c:'#F06292',cat:'sw',ref:'27. Soulmate',ver:'Verified (Selecting and following another racer)',tp:'warp',tm:'เมื่อจบตาของตน',lm:'ติดตัวทุกตา',d:'ผูกวิญญาณกับนักวิ่งที่อยู่ข้างหน้าที่ใกล้ที่สุด เมื่อจบตาของตน จะพุ่งตามไปหยุดที่ช่องเดียวกับคู่โซลเมท (สูงสุด +3 ช่อง)'},
+ sw_speeddemon:{n:'อสูรความเร็ว สปีดดีมอน',i:'🔥',r:9,c:'#FF5252',cat:'sw',ref:'28. Speed Demon',ver:'Verified (Second Wind Official: convert points/risk into huge speed)',tp:'speed',tm:'ก่อนเดิน (เลือกเผาแต้มหรือเสี่ยงพลัง)',lm:'เลือกได้ทุกตา',d:'เดินพื้นฐาน +2 ช่องเสมอ และสามารถเลือก "เร่งอสูร" พุ่งเพิ่มอีก +3 ช่อง (แลกกับการที่ถ้าทอยได้ 1–2 จะสะดุดล้มหลังเดิน)'},
+ sw_spoilsport:{n:'จอมป่วน กติกาวิปริต',i:'🃏',r:8,c:'#7986CB',cat:'sw',ref:'29. Spoilsport',ver:'Verified (Second Wind Official: changing race condition / leader drag)',tp:'disrupt',tm:'เมื่อมีคนอยู่เกินช่อง 18',lm:'ติดตัวทุกตา',d:'เมื่อมีนักวิ่งคนใดไปถึงช่อง 18 ขึ้นไป จอมป่วนจะสลับเอาตัวเองพุ่งไปข้างหน้า +3 ช่อง และดึงผู้นำถอยหลัง 2 ช่อง'},
+ sw_stepdad:{n:'คุณพ่อบุญธรรม สายซัพพอร์ต',i:'🧔',r:7,c:'#4DB6AC',cat:'sw',ref:'30. Stepdad',ver:'Verified (Second Wind Official: give neighbor bonus & gain reward)',tp:'score',tm:'หลังเดินจบ',lm:'ติดตัวทุกตา',d:'หนุนหลังนักวิ่งที่อยู่ใกล้ที่สุดให้เดินหน้า +1 ช่อง และตัวเองได้รับทั้งระยะเดินเพิ่ม +2 ช่อง และ ⭐+1 คะแนน (สูงสุด 2 แต้ม/เลก)'},
+ sw_streaker:{n:'สตรีคเกอร์ วิ่งฝ่าฝูงชน',i:'🏃',r:8,c:'#FFB300',cat:'sw',ref:'31. Streaker',ver:'Verified (Second Wind Official: earning points by passing racers)',tp:'score',tm:'เมื่อวิ่งผ่านนักวิ่งคนอื่น',lm:'สูงสุด 3 แต้มต่อเลก',d:'ทุกครั้งที่วิ่งผ่านนักวิ่งคนอื่นอย่างน้อย 1 คนในตาของตน จะได้รับ ⭐ +1 คะแนนทันที และได้เดินต่ออีก +1 ช่อง!'},
+ sw_stunner:{n:'สตั๊นเนอร์ พริบตาสะกดทัพ',i:'⚡',r:8,c:'#E040FB',cat:'sw',ref:'32. Stunner',ver:'Verified (Modifying nearby racers / stunning)',tp:'disrupt',tm:'เมื่อจบการเดิน',lm:'ติดตัวทุกตา',d:'ปล่อยคลื่นแสงสะกดนักวิ่งทุกคนที่อยู่ในระยะ 1 ช่อง (หน้าหรือหลัง) ให้สะดุดล้มทันที'},
+ sw_switcharoo:{n:'สวิตช์ชารู จอมสลับขั้ว',i:'🔄',r:8,c:'#00E5FF',cat:'sw',ref:'33. Switcharoo',ver:'Verified (Exchanging positions/control dynamics)',tp:'warp',tm:'ก่อนทอยเต๋า หรือหลังทอยเต๋าต่ำ',lm:'ใช้ได้ทุกตา',d:'ก่อนทอยเต๋า อาจเลือกสลับตำแหน่งของนักวิ่ง 2 คนที่อยู่ข้างหน้า หรือสลับตัวเองกับคนที่นำอยู่ไม่เกิน 3 ช่อง'},
+ sw_tail:{n:'หางเงา ผู้เกาะติด',i:'🦎',r:7,c:'#AED581',cat:'sw',ref:'34. Tail',ver:'Verified (Second Wind Official: repositioning right behind another racer)',tp:'warp',tm:'หลังเดินจบ',lm:'ติดตัวทุกตา',d:'หลังเดินจบ หากมีนักวิ่งคนอื่นอยู่ข้างหน้าในระยะ 1–4 ช่อง จะพุ่งเข้าไปเกาะติดอยู่ข้างหลังคนนั้น 1 ช่องทันที'},
+ sw_hose:{n:'เดอะโฮส สายยางฉีดพายุ',i:'🚿',r:7,c:'#29B6F6',cat:'sw',ref:'35. The Hose',ver:'Verified (Second Wind Official: tripping/pushing racers in range)',tp:'disrupt',tm:'หลังเดินจบ',lm:'ติดตัวทุกตา',d:'ฉีดน้ำแรงดันสูงใส่นักวิ่งทุกคนที่อยู่ข้างหน้าในระยะ 1–3 ช่อง ให้ถอยหลัง 1 ช่องและสะดุดล้ม!'},
+ sw_understudy:{n:'นักแสดงแทน อันเดอร์สตัดดี้',i:'🎬',r:8,c:'#FFD740',cat:'sw',ref:'36. Understudy',ver:'Verified (Second Wind Official: copying opposing racer power before race)',tp:'dice',tm:'ทันทีที่เริ่มเลก (เลียนแบบคู่แข่ง)',lm:'ตลอดทั้งเลก',d:'เมื่อเริ่มเลก จะคัดลอกความสามารถของนักวิ่งที่มีระดับดาวสูงสุดของคู่แข่งในเลกนั้นมาใช้เป็นของตัวเองตลอดทั้งเลกพร้อมโบนัสเดิน +1!'},
+
+ /* --- 3. THE USER'S SEVEN PETS AS PLAYABLE RACERS --- */
+ pet_khaoniew:{n:'ข้าวเหนียว (Khao Niew)',i:'🐕',r:9,c:'#E6B87D',cat:'pet',ref:'Pet 1 · Shiba Inu / Thai Mix (INTJ)',ver:'Original Pet Ability — Tactical Analyst',tp:'dice',tm:'ขณะทอยลูกเต๋า (คำนวณแผน 2 ทางเลือก)',lm:'ติดตัวทุกตา',d:'ยอดกุนซือ INTJ สวมแว่นดำ: ทอยเต๋าคำนวณ 2 แผน (ทอยเต๋าจริง 1 ลูก เทียบกับแผนคำนวณคงที่ 4 ช่อง) เลือกใช้ค่าที่ดีที่สุด และหากหยุดในช่องปลอดภัยที่ไม่มีคู่แข่งได้เดินเพิ่มอีก +1 ช่อง'},
+ pet_khaonueng:{n:'ข้าวนึ่ง (Khao Nueng)',i:'🦮',r:8,c:'#F5C45E',cat:'pet',ref:'Pet 2 · Golden Retriever Mix (INFP)',ver:'Original Pet Ability — Warm Supportive Aura',tp:'score',tm:'หลังเดินจบ',lm:'ติดตัวทุกตา',d:'โกลเด้นสาวแสนอบอุ่น (INFP): เมื่อจบการเดิน ส่งพลังใจให้นักวิ่งที่อยู่หลังสุดเดินหน้า +1 ช่อง ส่วนข้าวนึ่งได้รับแรงเชียร์พุ่งไปข้างหน้า +2 ช่อง (และรับ ⭐+1 แต้มเมื่อวิ่งผ่านหรือหยุดใกล้เพื่อนครั้งแรกในเลก)'},
+ pet_salapao:{n:'ซาลาเปา (Salapao)',i:'🐶',r:8,c:'#F4F6FF',cat:'pet',ref:'Pet 3 · Giant White Shih Tzu w/ Black Ears & Eyes',ver:'Original Pet Ability — Timid Chaos Reflex',tp:'speed',tm:'เมื่อตกอยู่ในอันตราย/สะดุด/มีคนใกล้',lm:'ติดตัวทุกตา',d:'ชิสุยักษ์ขนฟูหูตาดำขี้ตกใจ: ป้องกันการสะดุดล้มและการถูกผลักถอยหลังทั้งหมด! เมื่อใดที่มีคนหยุดในระยะ 2 ช่องหรือเกิดเหตุสะดุด ซาลาเปาจะตกใจวิ่งหนีพุ่งไปข้างหน้า +3 ช่องทันที'},
+ pet_shabu:{n:'ชาบู (Shabu)',i:'🐕‍🦺',r:8,c:'#FFD180',cat:'pet',ref:'Pet 4 · Thai Ridgeback (ESTP Daredevil)',ver:'Original Pet Ability — Ridgeback Blitz',tp:'disrupt',tm:'ก่อนเดิน (เลือกพุ่งชน) & เมื่อวิ่งผ่าน',lm:'ติดตัวทุกตา',d:'ไทยหลังอานจอมซ่า (ESTP): เลือกโหมด "พุ่งทะลวง" บวกความเร็ว +2 ช่อง และนักวิ่งคนแรกที่ชาบูวิ่งแซงในตานั้นจะถูกป่วนจนถอยหลัง 1 ช่องและสะดุดล้ม!'},
+ pet_chaokuay:{n:'เฉาก๊วย (Chaokuay)',i:'🐩',r:8,c:'#D7CCC8',cat:'pet',ref:'Pet 5 · Shih Tzu Mix (ESFP Entertainer)',ver:'Original Pet Ability — Crowd Showtime',tp:'score',tm:'หลังทอยเต๋า & เมื่ออยู่ใกล้คู่แข่ง',lm:'ติดตัวทุกตา',d:'ชิสุผสมสายเอนเตอร์เทน (ESFP): ยิ่งคนเยอะยิ่งคึก! ได้รับระยะเดิน +1 ช่องต่อนักวิ่งที่อยู่ในระยะ 3 ช่องรอบตัว (สูงสุด +3) และถ้าจบตาในช่องที่มีคนอื่นหรือติดกัน จะโชว์ลีลารับ ⭐+1 คะแนน (สูงสุด 2 แต้ม/เลก)'},
+ pet_taro:{n:'ทาโร่ (Taro)',i:'🐱',r:8,c:'#E1F5FE',cat:'pet',ref:'Pet 6 · White Cat w/ Tabby Ears',ver:'Original Pet Ability — Agile Parkour Leap',tp:'warp',tm:'หลังเดินจบ (กระโดดชิ่งกำแพง/หัวคู่แข่ง)',lm:'ติดตัวทุกตา',d:'แมวขาวหูสลิดสุดปราดเปรียว: หลังเดินจบ หากมีนักวิ่งคนอื่นอยู่ข้างหน้าในระยะ 1–2 ช่อง ทาโร่จะกระโดดเหยียบไหล่ข้ามไปอยู่ข้างหน้าคนนั้น 1 ช่องทันที (และไม่โดนช่องสะดุดของสนาม)'},
+ pet_sumo:{n:'ซูโม่ (Sumo)',i:'🐱',r:9,c:'#FF8A65',cat:'pet',ref:'Pet 7 · Three-Colored Calico Cat (Fierce Boss)',ver:'Original Pet Ability — Calico Fury Swat',tp:'disrupt',tm:'เมื่อวิ่งผ่านหรือหยุดระยะ 1 ช่อง',lm:'ติดตัวทุกตา',d:'เหมียวสามสีขาโหดประจำบ้าน: เดินพื้นฐาน +1 ช่อง และเมื่อจบการเดินจะตบอุ้งเท้าพิฆาตใส่นักวิ่งทุกคนในช่องเดียวกันหรือข้างหน้า 1 ช่อง ให้กระเด็นถอยหลัง 2 ช่องและสะดุดล้ม!'}
+};
+var CHIDS=Object.keys(CH);
+var HATCHABLE=CHIDS.filter(function(k){return k!=='egg'&&k!=='alchemist'&&k!=='sw_doppel'&&k!=='sw_understudy';});
+function chName(id){return CH[id]?CH[id].n:'ไม่ทราบ';}
+function chIcon(id){return CH[id]?CH[id].i:'❔';}
+function chDesc(id){return CH[id]?CH[id].d:'';}
+function chColor(id){return CH[id]?CH[id].c:'#F6C453';}
+function tierOf(r){return r>=9?'★★★★ โซเวอเรน':(r>=8?'★★★ ตำนาน':(r>=7?'★★ ชั้นสูง':'★ มาตรฐาน'));}
+function catBadge(cat){
+ if(cat==='pet')return '<span class="tag pet">🐾 สัตว์เลี้ยงคู่ใจ</span>';
+ if(cat==='sw')return '<span class="tag sw">🌪️ สายลมใหม่</span>';
+ return '<span class="tag orig">🏛️ ดั้งเดิม</span>';
+}
+
+/* ========== BESPOKE SVG ARTWORK GENERATOR (ALL 7 PETS + EMBLEMS) ========== */
+var SVG_CACHE={};
+function getCharSVG(id){
+ if(SVG_CACHE[id])return SVG_CACHE[id];
+ var c=CH[id]||{c:'#F6C453',i:'⚡',cat:'orig'},s='';
+ if(id==='pet_khaoniew'){
+  /* Shiba Inu / Thai Mix, tan/brown coat, cream chest, black-rimmed glasses & racing collar */
+  s='<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1C2541"/>'
+   +'<circle cx="32" cy="34" r="24" fill="#D99B52"/>'
+   +'<polygon points="12,24 16,6 28,18" fill="#C6833A"/><polygon points="15,21 17,10 25,18" fill="#FFE8C8"/>'
+   +'<polygon points="52,24 48,6 36,18" fill="#C6833A"/><polygon points="49,21 47,10 39,18" fill="#FFE8C8"/>'
+   +'<ellipse cx="32" cy="43" rx="16" ry="13" fill="#FFF5E1"/>'
+   +'<ellipse cx="23" cy="24" rx="4" ry="2.2" fill="#FFF5E1"/><ellipse cx="41" cy="24" rx="4" ry="2.2" fill="#FFF5E1"/>'
+   +'<rect x="14" y="25" width="15" height="10" rx="3" fill="none" stroke="#111" stroke-width="2.6"/>'
+   +'<rect x="35" y="25" width="15" height="10" rx="3" fill="none" stroke="#111" stroke-width="2.6"/>'
+   +'<line x1="29" y1="30" x2="35" y2="30" stroke="#111" stroke-width="2.6"/>'
+   +'<circle cx="22" cy="30" r="2.6" fill="#111"/><circle cx="42" cy="30" r="2.6" fill="#111"/>'
+   +'<ellipse cx="32" cy="38" rx="4.2" ry="3" fill="#1F1916"/>'
+   +'<path d="M27,44 Q32,48 37,44" fill="none" stroke="#1F1916" stroke-width="2.2" stroke-linecap="round"/>'
+   +'<path d="M16,53 L48,53 L44,61 L20,61 Z" fill="#1E3A8A"/><polygon points="32,53 28,60 36,60" fill="#F6C453"/></svg>';
+ }else if(id==='pet_khaonueng'){
+  /* Female Golden Retriever mix, warm golden coat, floppy ears, gentle smile, flower ribbon */
+  s='<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#281D3A"/>'
+   +'<ellipse cx="12" cy="34" rx="7" ry="15" transform="rotate(14 12 34)" fill="#C98A2C"/>'
+   +'<ellipse cx="52" cy="34" rx="7" ry="15" transform="rotate(-14 52 34)" fill="#C98A2C"/>'
+   +'<circle cx="32" cy="34" r="21" fill="#F3B852"/>'
+   +'<ellipse cx="32" cy="41" rx="13" ry="10" fill="#FFE6B0"/>'
+   +'<circle cx="24" cy="30" r="3" fill="#2A1810"/><circle cx="25" cy="29" r="1" fill="#fff"/>'
+   +'<circle cx="40" cy="30" r="3" fill="#2A1810"/><circle cx="41" cy="29" r="1" fill="#fff"/>'
+   +'<ellipse cx="20" cy="35" rx="3.5" ry="2" fill="#FF8DA1" opacity=".6"/><ellipse cx="44" cy="35" rx="3.5" ry="2" fill="#FF8DA1" opacity=".6"/>'
+   +'<ellipse cx="32" cy="38" rx="4.2" ry="3" fill="#3B2314"/>'
+   +'<path d="M26,43 Q32,49 38,43" fill="none" stroke="#3B2314" stroke-width="2.2" stroke-linecap="round"/>'
+   +'<circle cx="45" cy="17" r="5" fill="#FF568E"/><circle cx="45" cy="17" r="2" fill="#FFE8A3"/></svg>';
+ }else if(id==='pet_salapao'){
+  /* Giant fluffy white Shih Tzu with distinctive black markings around both ears and eyes */
+  s='<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#162836"/>'
+   +'<ellipse cx="11" cy="34" rx="8" ry="16" fill="#1C1D24"/><ellipse cx="53" cy="34" rx="8" ry="16" fill="#1C1D24"/>'
+   +'<circle cx="32" cy="34" r="22" fill="#F7F9FF"/><circle cx="22" cy="16" r="8" fill="#F7F9FF"/><circle cx="42" cy="16" r="8" fill="#F7F9FF"/>'
+   +'<ellipse cx="22" cy="31" rx="7.5" ry="6.2" fill="#1C1D24"/><ellipse cx="42" cy="31" rx="7.5" ry="6.2" fill="#1C1D24"/>'
+   +'<circle cx="22" cy="31" r="2.8" fill="#fff"/><circle cx="22" cy="31" r="1.6" fill="#111"/>'
+   +'<circle cx="42" cy="31" r="2.8" fill="#fff"/><circle cx="42" cy="31" r="1.6" fill="#111"/>'
+   +'<ellipse cx="32" cy="40" rx="11" ry="8" fill="#FFFFFF"/>'
+   +'<ellipse cx="32" cy="37" rx="3.5" ry="2.4" fill="#111"/>'
+   +'<path d="M28,43 Q32,41 36,43" fill="none" stroke="#1C1D24" stroke-width="2" stroke-linecap="round"/></svg>';
+ }else if(id==='pet_shabu'){
+  /* Thai Ridgeback: short sleek coat, erect triangular ears, athletic narrow face, white/black patches like Salapao but sleek Ridgeback body/head */
+  s='<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2D1622"/>'
+   +'<polygon points="13,26 15,5 27,19" fill="#1F2028"/><polygon points="51,26 49,5 37,19" fill="#1F2028"/>'
+   +'<path d="M15,24 L32,14 L49,24 L44,50 L32,56 L20,50 Z" fill="#F2F4FA"/>'
+   +'<polygon points="30,13 34,13 33,27 31,27" fill="#1F2028"/>'
+   +'<ellipse cx="23" cy="30" rx="5.5" ry="4" fill="#1F2028"/><ellipse cx="41" cy="30" rx="5.5" ry="4" fill="#1F2028"/>'
+   +'<circle cx="23" cy="30" r="2.2" fill="#FFD166"/><circle cx="41" cy="30" r="2.2" fill="#FFD166"/>'
+   +'<polygon points="28,41 36,41 32,46" fill="#1F2028"/>'
+   +'<path d="M25,49 L32,46 L39,49" fill="none" stroke="#1F2028" stroke-width="2.4" stroke-linecap="round"/>'
+   +'<path d="M48,52 Q59,42 55,26" fill="none" stroke="#F2F4FA" stroke-width="4" stroke-linecap="round"/></svg>';
+ }else if(id==='pet_chaokuay'){
+  /* Shih Tzu mix, ESFP cheerful entertainer, expressive happy face, topknot bow */
+  s='<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2A1B3D"/>'
+   +'<ellipse cx="12" cy="36" rx="7" ry="14" fill="#4A3B32"/><ellipse cx="52" cy="36" rx="7" ry="14" fill="#4A3B32"/>'
+   +'<circle cx="32" cy="35" r="21" fill="#E8D8C8"/><circle cx="32" cy="14" r="7" fill="#E8D8C8"/>'
+   +'<polygon points="24,13 32,17 24,20" fill="#FF568E"/><polygon points="40,13 32,17 40,20" fill="#FF568E"/><circle cx="32" cy="16.5" r="2.4" fill="#FFE8A3"/>'
+   +'<ellipse cx="23" cy="31" rx="5" ry="4.5" fill="#4A3B32"/><ellipse cx="41" cy="31" rx="5" ry="4.5" fill="#4A3B32"/>'
+   +'<circle cx="23" cy="31" r="2.5" fill="#fff"/><circle cx="41" cy="31" r="2.5" fill="#fff"/>'
+   +'<ellipse cx="32" cy="37" rx="3.5" ry="2.5" fill="#221814"/>'
+   +'<path d="M26,42 Q32,50 38,42 Z" fill="#FF6B8B"/></svg>';
+ }else if(id==='pet_taro'){
+  /* Male cat, pure white coat with tabby markings ONLY on the ears */
+  s='<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#102538"/>'
+   +'<polygon points="12,27 14,7 28,19" fill="#9E7B56"/><polygon points="52,27 50,7 36,19" fill="#9E7B56"/>'
+   +'<line x1="14" y1="12" x2="22" y2="15" stroke="#3E2A18" stroke-width="2.2"/><line x1="13" y1="17" x2="23" y2="19" stroke="#3E2A18" stroke-width="2.2"/>'
+   +'<line x1="50" y1="12" x2="42" y2="15" stroke="#3E2A18" stroke-width="2.2"/><line x1="51" y1="17" x2="41" y2="19" stroke="#3E2A18" stroke-width="2.2"/>'
+   +'<ellipse cx="32" cy="36" rx="21" ry="18" fill="#FFFFFF"/>'
+   +'<ellipse cx="23" cy="33" rx="3.4" ry="4.2" fill="#29B6F6"/><ellipse cx="23" cy="33" rx="1.2" ry="3.5" fill="#111"/>'
+   +'<ellipse cx="41" cy="33" rx="3.4" ry="4.2" fill="#29B6F6"/><ellipse cx="41" cy="33" rx="1.2" ry="3.5" fill="#111"/>'
+   +'<polygon points="29,39 35,39 32,42.5" fill="#FF9EBB"/>'
+   +'<path d="M27,45 Q32,43 37,45" fill="none" stroke="#555" stroke-width="1.8"/>'
+   +'<line x1="8" y1="38" x2="18" y2="39" stroke="#DDD" stroke-width="1.6"/><line x1="56" y1="38" x2="46" y2="39" stroke="#DDD" stroke-width="1.6"/></svg>';
+ }else if(id==='pet_sumo'){
+  /* Female calico cat, 3-colored coat (white, orange, black), grumpy/fierce expression */
+  s='<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2B1418"/>'
+   +'<polygon points="12,27 14,7 28,19" fill="#222"/><polygon points="52,27 50,7 36,19" fill="#E67E22"/>'
+   +'<ellipse cx="32" cy="36" rx="21" ry="18" fill="#FFF8F0"/>'
+   +'<path d="M12,28 Q24,20 28,34 Q18,38 12,28 Z" fill="#222"/>'
+   +'<path d="M52,28 Q38,18 35,33 Q46,38 52,28 Z" fill="#E67E22"/>'
+   +'<line x1="17" y1="27" x2="28" y2="31" stroke="#F6C453" stroke-width="2.8" stroke-linecap="round"/>'
+   +'<line x1="47" y1="27" x2="36" y2="31" stroke="#F6C453" stroke-width="2.8" stroke-linecap="round"/>'
+   +'<circle cx="23" cy="33" r="3" fill="#AEEA00"/><circle cx="41" cy="33" r="3" fill="#AEEA00"/>'
+   +'<polygon points="29,39 35,39 32,42" fill="#D84315"/>'
+   +'<path d="M26,46 L32,43 L38,46" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round"/></svg>';
+ }else{
+  /* Stylized Aetherium Emblem SVG with character color & distinct geometry + icon */
+  var bg=c.c||'#F6C453';
+  var shape=c.cat==='sw'?'<polygon points="32,4 58,19 58,45 32,60 6,45 6,19" fill="rgba(10,14,36,.85)" stroke="'+bg+'" stroke-width="3"/>'
+   :'<circle cx="32" cy="32" r="28" fill="rgba(10,14,36,.85)" stroke="'+bg+'" stroke-width="3"/>';
+  s='<svg viewBox="0 0 64 64">'+shape
+   +'<circle cx="32" cy="32" r="20" fill="'+bg+'" opacity=".22"/>'
+   +'<text x="32" y="41" text-anchor="middle" font-size="28" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">'+c.i+'</text></svg>';
+ }
+ SVG_CACHE[id]=s;return s;
+}
+
+/* ========== PERSISTENT CHARACTER STATISTICS ========== */
+var STATS_KEY='aetherium_derby_stats_v1';
+var STATS={};
+function loadStats(){
+ try{var raw=localStorage.getItem(STATS_KEY);if(raw)STATS=JSON.parse(raw)||{};}catch(e){STATS={};}
+ CHIDS.forEach(function(id){if(!STATS[id])STATS[id]={sel:0,races:0,wins:0,podiums:0,last:null};});
+}
+function saveStats(){try{localStorage.setItem(STATS_KEY,JSON.stringify(STATS));}catch(e){}}
+function recSelect(id){if(!STATS[id])return;STATS[id].sel++;STATS[id].last=new Date().toLocaleDateString('th-TH');saveStats();}
+function recRaceFinish(id,rank){if(!STATS[id])return;STATS[id].races++;if(rank===1)STATS[id].wins++;if(rank===1||rank===2)STATS[id].podiums++;saveStats();}
+loadStats();
+
+var PCOLORS=['#FF568E','#38E2F7','#F6C453','#4AEFB8','#9E7BFF','#FF9F4A'];
+var WILD={4:{t:'arrow',v:3},7:{t:'trip'},10:{t:'star'},13:{t:'arrow',v:-4},16:{t:'trip'},18:{t:'star'},21:{t:'arrow',v:2}};
+function trackOf(n){return (n===2||n===4)?'wild':'mild';}
+function spaceAt(tr,p){return tr==='wild'?(WILD[p]||null):null;}
+var GOLD=[3,4,4,5],SILVER=[1,2,2,3];
+function cellRC(i){var row=Math.floor(i/COLS),col=(row%2===0)?(i%COLS):(COLS-1-(i%COLS));return {r:row,c:col};}
+var STACK={1:[[0,0]],2:[[-.16,-.04],[.16,.04]],3:[[0,-.19],[-.2,.13],[.2,.13]],
+ 4:[[-.17,-.17],[.17,-.17],[-.17,.17],[.17,.17]],
+ 5:[[0,-.21],[-.21,-.04],[.21,-.04],[-.13,.21],[.13,.21]],
+ 6:[[-.18,-.18],[.18,-.18],[-.25,.02],[.25,.02],[-.14,.22],[.14,.22]]};
+
+/* ========== NET (REAL ONLINE P2P) ========== */
+var NET={peer:null,isHost:false,hostConn:null,code:null,ready:false,
+ makeCode:function(){var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<5;i++)s+=A[ri(A.length)];return s;},
+ pid:function(c){return 'aetherderby9-'+c;},
+ available:function(){return !window.__PEER_FAIL&&typeof window.Peer==='function';},
+ host:function(code,cb){var self=this;
+  if(!this.available()){cb('ไม่สามารถโหลดระบบเชื่อมต่อออนไลน์ได้ กรุณาตรวจสอบอินเทอร์เน็ต');return;}
+  try{this.peer=new Peer(this.pid(code),{debug:0});}catch(e){cb('สร้างห้องไม่สำเร็จ: '+e.message);return;}
+  this.isHost=true;this.code=code;
+  this.peer.on('open',function(){self.ready=true;cb(null);});
+  this.peer.on('error',function(e){var ty=(e&&e.type)||String(e);
+   if(ty==='unavailable-id')cb('รหัสห้องนี้ถูกใช้อยู่ กรุณาลองสร้างใหม่');
+   else if(!self.ready)cb('เชื่อมต่อไม่สำเร็จ: '+ty);
+   else if(ty!=='peer-unavailable')showErr('เครือข่าย: '+ty);});
+  this.peer.on('connection',function(conn){
+   conn.on('data',function(m){try{HOST.onNetMessage(conn,m);}catch(err){showErr('รับข้อมูล: '+err.message);}});
+   conn.on('close',function(){HOST.onConnClose(conn);});
+   conn.on('error',function(){HOST.onConnClose(conn);});});},
+ join:function(code,name,cb){var self=this,done=false;
+  if(!this.available()){cb('ไม่สามารถโหลดระบบเชื่อมต่อออนไลน์ได้');return;}
+  try{this.peer=new Peer({debug:0});}catch(e){cb('เชื่อมต่อไม่สำเร็จ: '+e.message);return;}
+  this.isHost=false;this.code=code;
+  this.peer.on('open',function(){
+   var conn=self.peer.connect(self.pid(code),{reliable:true});self.hostConn=conn;
+   var t=setTimeout(function(){if(!done){done=true;cb('หาห้องไม่พบ หรือเจ้าของห้องออฟไลน์');}},10000);
+   conn.on('open',function(){done=true;clearTimeout(t);cb(null);conn.send({t:'join',name:name,ver:5});});
+   conn.on('data',function(m){try{CLIENT.onHostMessage(m);}catch(err){showErr('รับข้อมูล: '+err.message);}});
+   conn.on('close',function(){CLIENT.onDisconnected();});
+   conn.on('error',function(){if(!done){done=true;clearTimeout(t);cb('เชื่อมต่อห้องไม่สำเร็จ');}});});
+  this.peer.on('error',function(e){var ty=(e&&e.type)||String(e);
+   if(!done){done=true;cb(ty==='peer-unavailable'?'ไม่พบห้องรหัสนี้':'เชื่อมต่อไม่สำเร็จ: '+ty);}});},
+ sendToHost:function(m){try{if(this.hostConn&&this.hostConn.open)this.hostConn.send(m);}catch(e){}},
+ destroy:function(){try{if(this.peer)this.peer.destroy();}catch(e){}
+  this.peer=null;this.hostConn=null;this.isHost=false;this.ready=false;this.code=null;}};
+
+/* ========== HOST AUTHORITATIVE ENGINE (ALL 71 RACERS) ========== */
+var HOST={on:false,S:null,conns:{},lastSeq:{},botTimer:null,resolving:false,
+ newGame:function(mode,code){this.on=true;this.conns={};this.lastSeq={};this.resolving=false;
+  if(this.botTimer){clearTimeout(this.botTimer);this.botTimer=null;}
+  this.S={mode:mode,code:code,phase:'lobby',stateSeq:0,players:[],race:null,draft:null,
+   secret:{},reveal:null,log:[],fullLog:[],raceNum:0,lastResult:null,gameOver:false};},
+ addPlayer:function(name,bot){var S=this.S,i=S.players.length;
+  var p={pid:'p'+i+'_'+ri(99999),name:name,bot:!!bot,connected:true,auto:!!bot,color:PCOLORS[i%6],
+   team:[],used:[],score:0,stars:0,golds:0,silvers:0,seat:i};
+  S.players.push(p);return p;},
+ byPid:function(pid){var a=this.S.players;for(var i=0;i<a.length;i++)if(a[i].pid===pid)return a[i];return null;},
+ pushLog:function(t){this.S.log.push(t);if(this.S.log.length>40)this.S.log.shift();
+  this.S.fullLog.push('[เลก '+(this.S.raceNum||0)+'] '+t);if(this.S.fullLog.length>160)this.S.fullLog.shift();},
+ send:function(pid,m){if(pid===CLIENT.myPid){CLIENT.onHostMessage(m);return;}
+  var c=this.conns[pid];try{if(c&&c.open)c.send(m);}catch(e){}},
+ emit:function(m){for(var i=0;i<this.S.players.length;i++){var p=this.S.players[i];if(p.bot)continue;this.send(p.pid,m);}},
+ broadcast:function(){if(!this.on)return;this.S.stateSeq++;
+  for(var i=0;i<this.S.players.length;i++){var p=this.S.players[i];if(p.bot)continue;
+   this.send(p.pid,{t:'state',stateSeq:this.S.stateSeq,view:this.buildView(p.pid)});}},
+ skill:function(pid,ch,txt){this.emit({t:'skill',pid:pid,ch:ch,txt:txt});},
+ hit:function(pid,txt,kind){this.emit({t:'fx',pid:pid,txt:txt,kind:kind||''});},
+
+ onNetMessage:function(conn,msg){if(!this.on||!msg)return;var S=this.S,i;
+  if(msg.t==='join'){var nm=String(msg.name||'ผู้เล่น').slice(0,12),ex=null;
+   for(i=0;i<S.players.length;i++)if(S.players[i].name===nm&&!S.players[i].bot)ex=S.players[i];
+   if(ex){ex.connected=true;ex.auto=false;this.conns[ex.pid]=conn;conn._pid=ex.pid;
+    try{conn.send({t:'welcome',pid:ex.pid,code:S.code,rejoin:true});}catch(e){}
+    this.pushLog('🔌 '+nm+' กลับเข้าห้องแล้ว');this.broadcast();this.scheduleBots();return;}
+   if(S.phase!=='lobby'){try{conn.send({t:'deny',msg:'เกมเริ่มไปแล้ว — เข้าร่วมได้เฉพาะด้วยชื่อเดิมที่เคยเล่นในห้องนี้'});}catch(e){}return;}
+   if(S.players.length>=6){try{conn.send({t:'deny',msg:'ห้องเต็มแล้ว (สูงสุด 6 คน)'});}catch(e){}return;}
+   var p=this.addPlayer(nm,false);this.conns[p.pid]=conn;conn._pid=p.pid;
+   try{conn.send({t:'welcome',pid:p.pid,code:S.code});}catch(e){}
+   this.pushLog('👋 '+nm+' เข้าร่วมห้อง');this.broadcast();return;}
+  if(msg.t==='action'){var pid=conn._pid;if(!pid)return;
+   var last=this.lastSeq[pid]||0;
+   if(typeof msg.seq==='number'){if(msg.seq<=last)return;this.lastSeq[pid]=msg.seq;}
+   this.handleAction(pid,msg.a);}},
+ onConnClose:function(conn){var pid=conn&&conn._pid;if(!pid||!this.on)return;
+  if(this.conns[pid]===conn)delete this.conns[pid];
+  var p=this.byPid(pid);if(!p||!p.connected)return;
+  p.connected=false;p.auto=true;
+  this.pushLog('⚠️ '+p.name+' หลุดการเชื่อมต่อ — บอทดูแลแทนชั่วคราว');
+  this.broadcast();this.scheduleBots();},
+
+ buildView:function(pid){var S=this.S,i,k;
+  var v={phase:S.phase,mode:S.mode,code:S.code,myPid:pid,raceNum:S.raceNum,log:S.log.slice(-5),fullLog:S.fullLog.slice(-60),
+   gameOver:S.gameOver,players:[]};
+  for(i=0;i<S.players.length;i++){var p=S.players[i];
+   v.players.push({pid:p.pid,name:p.name,color:p.color,bot:p.bot,connected:p.connected,auto:p.auto,
+    team:p.team.slice(),used:p.used.slice(),score:p.score,stars:p.stars,golds:p.golds,silvers:p.silvers,seat:p.seat});}
+  if(S.phase==='draft'&&S.draft)v.draft={pool:S.draft.pool.slice(),cur:S.draft.order[S.draft.idx]||null,
+   picked:S.draft.idx,total:S.draft.order.length,round:Math.floor(S.draft.idx/S.players.length)+1};
+  if(S.phase==='select'){var locked=[];for(k in S.secret)if(S.secret[k])locked.push(k);
+   v.select={locked:locked,myPick:(S.secret[pid]||null),needed:S.players.length};}
+  if(S.phase==='reveal'&&S.reveal)v.reveal=S.reveal.slice();
+  if((S.phase==='race'||S.phase==='raceend')&&S.race){var R=S.race;
+   v.race={track:R.track,num:R.num,curPid:R.order[R.idx]||null,die:R.die,dice:R.dice,
+    order:R.order.slice(),finished:R.finished,
+    awaiting:R.awaiting?{pid:R.awaiting.pid,kind:R.awaiting.kind,options:R.awaiting.options,label:R.awaiting.label}:null,
+    racers:R.racers.map(function(r){return {pid:r.pid,ch:(r.ch==='egg'&&!r.hatched)?'egg':(r.hatched||r.ch),
+     hatched:r.hatched||null,pos:r.pos,finished:r.finished,eliminated:!!r.eliminated,rank:r.rank,
+     tripped:r.tripped,coins:r.coins,hasMount:!!r.hasMount,bitten:!!r.bitten,copy:r.copy||null};})};}
+  if(S.phase==='result'||S.phase==='gameend')v.result=S.lastResult;
+  return v;},
+
+ handleAction:guard(function(pid,a){if(!this.on||!a)return;var S=this.S;if(!S.players.length)return;
+  if(a.type==='startGame'){if(pid===S.players[0].pid&&S.phase==='lobby')this.startGame();return;}
+  if(a.type==='draftPick'){this.draftPick(pid,a.ch);return;}
+  if(a.type==='select'){this.selectRacer(pid,a.ch);return;}
+  if(a.type==='act'){this.raceAction(pid,a.opt);return;}
+  if(a.type==='nextRace'){if(pid===S.players[0].pid)this.nextRace();return;}},'การกระทำ:'),
+
+ startGame:function(){var S=this.S,n=S.players.length;
+  if(n<2){toast('ต้องมีผู้เล่นอย่างน้อย 2 คน');return;}
+  var targetSize=Math.min(CHIDS.length,Math.max(n*5+6,28)),pool=[];
+  var pets=CHIDS.filter(function(k){return CH[k].cat==='pet';});
+  var sw=CHIDS.filter(function(k){return CH[k].cat==='sw';});
+  var orig=CHIDS.filter(function(k){return CH[k].cat==='orig';});
+  if(CFG.poolMode==='pets_ guaranteed'){
+   pool=pets.concat(shuffle(sw.concat(orig)).slice(0,targetSize-pets.length));
+  }else if(CFG.poolMode==='sw_focus'){
+   pool=pets.concat(shuffle(sw).slice(0,targetSize-pets.length-4),shuffle(orig).slice(0,4));
+  }else{
+   /* Balanced pool that includes pets, Second Wind, and original characters */
+   var pPick=shuffle(pets.slice()).slice(0,Math.min(7,Math.ceil(targetSize*0.22)));
+   var rest=shuffle(sw.concat(orig)).slice(0,targetSize-pPick.length);
+   pool=shuffle(pPick.concat(rest));
+  }
+  var seats=S.players.map(function(p){return p.pid;}),order=[];
+  for(var r=0;r<4;r++){var row=seats.slice();if(r%2===1)row.reverse();order=order.concat(row);}
+  S.draft={pool:pool,order:order,idx:0};S.phase='draft';S.raceNum=0;
+  this.pushLog('📜 เริ่มดราฟต์นักวิ่ง ('+pool.length+' ตัวในกองกลาง)');this.broadcast();this.scheduleBots();},
+
+ draftPick:function(pid,ch){var S=this.S;if(S.phase!=='draft')return;
+  var D=S.draft;if(D.order[D.idx]!==pid)return;
+  var i=D.pool.indexOf(ch);if(i<0)return;
+  var p=this.byPid(pid);if(!p||p.team.length>=4)return;
+  D.pool.splice(i,1);p.team.push(ch);D.idx++;
+  if(!p.bot)recSelect(ch);
+  this.pushLog('📋 '+p.name+' ดราฟต์ '+chIcon(ch)+' '+chName(ch));
+  if(D.idx>=D.order.length){this.startSelect();return;}
+  this.broadcast();this.scheduleBots();},
+
+ startSelect:function(){var S=this.S;S.raceNum++;S.phase='select';S.secret={};S.reveal=null;S.race=null;
+  this.pushLog('🤫 เลกที่ '+S.raceNum+' — เลือกนักวิ่งลับ');this.broadcast();this.scheduleBots();},
+ selectRacer:function(pid,ch){var S=this.S;if(S.phase!=='select')return;
+  var p=this.byPid(pid);if(!p)return;
+  if(p.team.indexOf(ch)<0||p.used.indexOf(ch)>=0||S.secret[pid])return;
+  S.secret[pid]=ch;this.broadcast();
+  for(var i=0;i<S.players.length;i++)if(!S.secret[S.players[i].pid])return;
+  this.doReveal();},
+ doReveal:async function(){try{var S=this.S;S.phase='reveal';
+  S.reveal=S.players.map(function(p){return {pid:p.pid,name:p.name,ch:S.secret[p.pid],color:p.color};});
+  this.pushLog('✨ เปิดเผยนักวิ่งประจำเลก!');this.broadcast();await sleep(2200);this.startRace();
+ }catch(e){showErr('เปิดเผย: '+e.message);}},
+
+ startRace:function(){var S=this.S,n=S.players.length,self=this;
+  var racers=S.players.map(function(p){var ch=S.secret[p.pid];p.used.push(ch);
+   return {pid:p.pid,ch:ch,pos:(ch==='sw_nepobaby'?4:0),finished:false,eliminated:false,rank:0,tripped:false,
+    coins:(ch==='merchant'?5:0),growth:0,turns:0,copy:null,hatched:null,
+    hiddenEgg:(ch==='egg'?pick(HATCHABLE):null),hasMount:(ch==='sw_hogknight'),
+    kingUsed:false,ptsEarned:0,bitten:false,demonBoost:false};});
+  /* Understudy pre-race copy & Nepo Baby start log */
+  racers.forEach(function(r){
+   var p=self.byPid(r.pid);
+   if(r.ch==='sw_nepobaby'){self.pushLog('💎 '+p.name+' (ทายาทอภิสิทธิ์ชน) เริ่มที่ช่อง 4!');}
+   if(r.ch==='sw_understudy'){
+    var best=null;racers.forEach(function(o){if(o!==r&&o.ch!=='sw_understudy'&&o.ch!=='egg'){
+     if(!best||CH[o.ch].r>CH[best.ch].r)best=o;}});
+    r.copy=best?best.ch:'runner';
+    self.pushLog('🎬 '+p.name+' (นักแสดงแทน) เลียนแบบ '+chName(r.copy)+' ตลอดเลก!');}
+  });
+  var st=(S.raceNum-1)%n,order=[];
+  for(var i=0;i<n;i++)order.push(S.players[(st+i)%n].pid);
+  S.race={num:S.raceNum,track:trackOf(S.raceNum),racers:racers,order:order,idx:0,
+   awaiting:null,die:null,dice:null,finished:0,ranks:[],loopGuard:0};
+  S.phase='race';this.resolving=false;
+  this.pushLog('🚦 เริ่มเลกที่ '+S.raceNum+' ('+(S.race.track==='wild'?'หุบเขาพายุแปรปรวน':'วงแหวนอีเทอร์หลวง')+')');
+  this.broadcast();setTimeout(function(){self.beginTurn();},800);},
+
+ racerOf:function(pid){var a=this.S.race.racers;for(var i=0;i<a.length;i++)if(a[i].pid===pid)return a[i];return null;},
+ activeChar:function(r){if(r.ch==='egg')return r.hatched||'egg';
+  if((r.ch==='alchemist'||r.ch==='sw_doppel'||r.ch==='sw_understudy'||r.ch==='sw_mush')&&r.copy)return r.copy;
+  return r.ch;},
+ isActive:function(r){return !r.finished&&!r.eliminated;},
+ leaderOther:function(r){var b=null,self=this;this.S.race.racers.forEach(function(x){
+  if(x===r||!self.isActive(x))return;if(!b||x.pos>b.pos)b=x;});return b;},
+ nearestOther:function(r){var b=null,bd=999,self=this;this.S.race.racers.forEach(function(x){
+  if(x===r||!self.isActive(x))return;var d=Math.abs(x.pos-r.pos);if(d<bd){bd=d;b=x;}});return b;},
+ immune:function(r,back){var c=this.activeChar(r);
+  if(c==='golem'||c==='ghost'||c==='sw_null')return true;
+  if(back&&(c==='knight'||c==='pet_salapao'))return true;return false;},
+ applyTrip:async function(target,sourceName){
+  if(!this.isActive(target))return false;
+  var tc=this.activeChar(target),tp=this.byPid(target.pid);
+  if(tc==='sw_penguin'){
+   target.pos=Math.min(GOAL,target.pos+3);
+   this.pushLog('🐧 '+tp.name+' เปลี่ยนการสะดุดเป็นไถลน้ำแข็งพุ่ง +3 ช่อง!');
+   this.hit(target.pid,'🐧 ไถล +3!','ability');return false;}
+  if(tc==='pet_salapao'){
+   target.pos=Math.min(GOAL,target.pos+3);
+   this.pushLog('🐶 ซาลาเปา ('+tp.name+') ตกใจสะดุด วิ่งหนีพุ่ง +3 ช่อง!');
+   this.hit(target.pid,'🐶 ตกใจพุ่ง +3!','ability');return false;}
+  if(tc==='pet_taro'&&sourceName==='space')return false;
+  if(this.immune(target,false)){this.hit(target.pid,'🛡️ ต้านทาน','ability');return false;}
+  target.tripped=true;this.hit(target.pid,'💥 สะดุดล้ม','bad');return true;},
+ cast:async function(r,txt,snd){var c=this.activeChar(r);
+  this.skill(r.pid,c,chIcon(c)+' '+txt);AU.s(snd||'ability');await sleep(560);},
+
+ beginTurn:async function(){try{
+  var S=this.S;if(S.phase!=='race')return;
+  var R=S.race,i,found=false;R.loopGuard=0;
+  for(i=0;i<R.order.length;i++){var cd=this.racerOf(R.order[(R.idx+i)%R.order.length]);
+   if(cd&&this.isActive(cd)){R.idx=(R.idx+i)%R.order.length;found=true;break;}}
+  if(!found)return this.endRace();
+  var pid=R.order[R.idx],r=this.racerOf(pid),p=this.byPid(pid),self=this;
+  R.die=null;R.dice=null;R.awaiting=null;r.turns++;r.demonBoost=false;
+
+  /* 1. Start-of-turn Hatch / Copy / Kraken */
+  if(r.ch==='egg'&&!r.hatched){r.hatched=r.hiddenEgg;
+   this.pushLog('🐣 ไข่ปริศนาของ '+p.name+' ฟักเป็น '+chIcon(r.hatched)+' '+chName(r.hatched)+'!');
+   this.skill(pid,r.hatched,'🐣 ฟักเป็น '+chName(r.hatched)+'!');AU.s('reveal');this.broadcast();await sleep(1050);}
+  if(r.ch==='alchemist'){var L=this.leaderOther(r),cc=L?this.activeChar(L):'runner';
+   if(cc==='alchemist'||cc==='sw_doppel')cc='runner';
+   if(r.copy!==cc){r.copy=cc;this.pushLog('⚗️ '+p.name+' ลอกพลังของ '+chName(cc));
+    this.skill(pid,'alchemist','⚗️ ลอก '+chName(cc));this.broadcast();await sleep(600);}}
+  if(r.ch==='sw_doppel'){var nr=this.nearestOther(r),dc=nr?this.activeChar(nr):'runner';
+   if(dc==='sw_doppel'||dc==='alchemist')dc='runner';
+   r.copy=dc;this.pushLog('🎭 '+p.name+' (เงาแฝด) จำแลงเป็น '+chName(dc));
+   this.skill(pid,'sw_doppel','🎭 จำแลง '+chName(dc));this.broadcast();await sleep(580);}
+
+  var c=this.activeChar(r);
+  if(c==='merchant')r.coins++;
+  if(c==='sw_kraken'){var ld=this.leaderOther(r);
+   if(ld&&ld.pos>0){await this.cast(r,'หนวดคราเคนดึงผู้นำ!','bad');
+    if(!this.immune(ld,true)){ld.pos=Math.max(0,ld.pos-2);this.hit(ld.pid,'🦑 -2 ช่อง','bad');
+     this.pushLog('🦑 '+p.name+' ดึงผู้นำ '+this.byPid(ld.pid).name+' ถอย 2 ช่อง');}
+    this.broadcast();await sleep(650);}}
+
+  /* 2. Tripped recovery check */
+  if(r.tripped){r.tripped=false;
+   this.pushLog('🤕 '+p.name+' ใช้ตานี้ลุกขึ้นยืน');this.hit(pid,'🤕 ลุกขึ้นยืน','bad');
+   this.broadcast();await sleep(750);await this.endOfTurnPassive(r);return this.endTurn();}
+
+  /* 3. Pre-roll options (Wizard, Pirate, Diva, Kingtripper, Switcharoo, Cheetah, Speed Demon, Shabu) */
+  var opts=null,ahead;
+  if(c==='wizard'){
+   ahead=R.racers.filter(function(x){return self.isActive(x)&&x!==r&&x.pos>r.pos;});
+   if(ahead.length){opts=[{id:'roll',label:'🎲 ทอยเต๋าปกติ'}];
+    ahead.sort(function(a,b){return b.pos-a.pos;}).forEach(function(x){
+     opts.push({id:'swap:'+x.pid,label:'🔮 สลับกับ '+self.byPid(x.pid).name+' (ช่อง '+x.pos+')'});});}
+  }else if(c==='pirate'){
+   ahead=R.racers.filter(function(x){return self.isActive(x)&&x!==r&&x.pos>r.pos;}).sort(function(a,b){return a.pos-b.pos;});
+   if(ahead.length)opts=[{id:'roll',label:'🎲 ทอยเต๋าปกติ'},
+    {id:'swap:'+ahead[0].pid,label:'🏴‍☠️ สลับกับ '+this.byPid(ahead[0].pid).name+' (ช่อง '+ahead[0].pos+')'}];
+  }else if(c==='sw_diva'){
+   ahead=R.racers.filter(function(x){return self.isActive(x)&&x!==r&&x.pos>r.pos&&(x.pos-r.pos)<=4;});
+   if(ahead.length){opts=[{id:'roll',label:'🎲 ทอยเต๋าปกติ'}];
+    ahead.forEach(function(x){opts.push({id:'diva:'+x.pid,label:'💃 สลับ+ผลัก '+self.byPid(x.pid).name});});}
+  }else if(c==='sw_switcharoo'){
+   ahead=R.racers.filter(function(x){return self.isActive(x)&&x!==r&&x.pos>r.pos&&(x.pos-r.pos)<=3;});
+   if(ahead.length){opts=[{id:'roll',label:'🎲 ทอยเต๋าปกติ'}];
+    ahead.forEach(function(x){opts.push({id:'swap:'+x.pid,label:'🔄 สลับขั้วกับ '+self.byPid(x.pid).name});});}
+  }else if(c==='sw_kingtrip'&&!r.kingUsed){
+   opts=[{id:'roll',label:'🎲 ทอยเต๋าปกติ'},{id:'kingtrip',label:'👑 พสุธากัมปนาท (+3 & ล้มหมู่!)'}];
+  }else if(c==='sw_cheetah'){
+   opts=[{id:'cheetah:3',label:'🐆 เลือกก้าวพริบตา 3 (+1)'},{id:'cheetah:4',label:'🐆 เลือกก้าวพริบตา 4 (+1)'},{id:'cheetah:5',label:'🐆 เลือกก้าวพริบตา 5 (เสี่ยงสกัด)'}];
+  }else if(c==='sw_speeddemon'){
+   opts=[{id:'roll',label:'🔥 วิ่งปกติ (+2 ช่อง)'},{id:'demon',label:'😈 เร่งอสูร (+5 ช่อง เสี่ยงล้มถ้าออก 1-2)'}];
+  }else if(c==='pet_shabu'){
+   opts=[{id:'roll',label:'🐕‍🦺 วิ่งปกติ'},{id:'shabu_blitz',label:'⚡ พุ่งทะลวง (+2 & ชนคนแรกที่แซงล้ม!)'}];
+  }
+  R.awaiting=opts?{pid:pid,kind:'pre',options:opts,label:'เลือกกลยุทธ์ก่อนทอย'}
+   :{pid:pid,kind:'roll',options:[{id:'roll',label:'🎲 ทอยลูกเต๋า'}],label:'ทอยลูกเต๋า'};
+  this.broadcast();this.scheduleBots();
+ }catch(e){showErr('เริ่มตา: '+e.message);}},
+
+ raceAction:async function(pid,opt){
+  var S=this.S;if(S.phase!=='race'||this.resolving)return;
+  var R=S.race,A=R.awaiting;if(!A||A.pid!==pid)return;
+  var ok=false;for(var i=0;i<A.options.length;i++)if(A.options[i].id===opt)ok=true;
+  if(!ok)return;
+  var r=this.racerOf(pid),p=this.byPid(pid),self=this;if(!r)return;
+  this.resolving=true;
+  try{
+   if(A.kind==='pre'){
+    if(opt.indexOf('swap:')===0||opt.indexOf('diva:')===0){
+     var isDiva=opt.indexOf('diva:')===0,tgt=this.racerOf(opt.slice(5));
+     R.awaiting=null;this.broadcast();
+     await this.cast(r,isDiva?'ดาราจรัสฟ้า สลับที่!':'สลับตำแหน่ง!');
+     if(tgt&&!this.immune(tgt,false)){var a=r.pos,b=tgt.pos;r.pos=b;tgt.pos=isDiva?Math.max(0,a-1):a;
+      this.pushLog('🔮 '+p.name+' สลับตำแหน่งกับ '+this.byPid(tgt.pid).name);
+      this.hit(pid,'💫 สลับที่','ability');this.hit(tgt.pid,'💫 ถูกสลับ','bad');}
+     else this.pushLog('🛡️ เป้าหมายต้านทานการสลับ');
+     this.broadcast();await sleep(750);await this.afterLanding(r,true);return;}
+    if(opt==='kingtrip'){
+     r.kingUsed=true;R.awaiting=null;this.broadcast();
+     await this.cast(r,'พสุธากัมปนาท! พุ่ง +3 & ล้มหมู่!','bad');
+     R.racers.forEach(function(x){if(x!==r&&self.isActive(x)&&Math.abs(x.pos-r.pos)<=3)self.applyTrip(x,'skill');});
+     await this.doMove(r,3);return;}
+    if(opt.indexOf('cheetah:')===0){
+     var pickVal=parseInt(opt.slice(8),10),trap=(pickVal===5&&ri(3)===0);
+     R.awaiting=null;R.die=pickVal;this.broadcast();
+     if(trap){await this.cast(r,'ถูกอ่านทางออก! เดินเพียง 2 ช่อง','bad');await this.doMove(r,2);return;}
+     await this.cast(r,'ก้าวพริบตาสำเร็จ! เดิน '+(pickVal+1)+' ช่อง');await this.doMove(r,pickVal+1);return;}
+    if(opt==='demon'){r.demonBoost=true;}
+    if(opt==='shabu_blitz'){r.shabuBlitz=true;}
+    R.awaiting={pid:pid,kind:'roll',options:[{id:'roll',label:'🎲 ทอยลูกเต๋า'}],label:'ทอยลูกเต๋า'};
+    this.broadcast();this.scheduleBots();return;}
+
+   if(A.kind==='roll'){
+    var c=this.activeChar(r);
+    if(c==='gambler'){var d1=1+ri(6),d2=1+ri(6);
+     R.dice=[d1,d2];R.awaiting=null;AU.s('roll');this.broadcast();await sleep(580);
+     if(d1===d2){R.die=d1+d2;this.pushLog('🎲 '+p.name+' ทอยเบิ้ล '+d1+'+'+d2+' = '+(d1+d2));
+      await this.cast(r,'ดับเบิล! เดิน '+(d1+d2));await this.doMove(r,d1+d2);return;}
+     R.awaiting={pid:pid,kind:'dice',options:[{id:'d:'+d1,label:'ใช้แต้ม '+d1},{id:'d:'+d2,label:'ใช้แต้ม '+d2}],label:'เลือกลูกเต๋า'};
+     this.broadcast();this.scheduleBots();return;}
+    if(c==='sw_diceguy'){var a1=1+ri(6),a2=1+ri(6),a3=1+ri(6);
+     R.dice=[a1,a2,a3];R.awaiting=null;AU.s('roll');this.broadcast();await sleep(600);
+     var best=Math.max(a1,a2,a3),bonus=0;
+     if(a1===a2||a2===a3||a1===a3){bonus=(a1===a2?a1*2:(a2===a3?a2*2:a1*2))+2;best=Math.max(best,bonus);}
+     R.die=best;await this.cast(r,'จ้าวลูกเต๋า ('+a1+','+a2+','+a3+') เดิน '+best+' ช่อง!');
+     await this.doMove(r,best);return;}
+    if(c==='pet_khaoniew'){var kd=1+ri(6);R.dice=[kd,4];R.awaiting=null;AU.s('roll');this.broadcast();await sleep(550);
+     R.awaiting={pid:pid,kind:'dice',options:[{id:'d:'+kd,label:'🎲 ใช้ผลทอยจริง ('+kd+')'},{id:'d:4',label:'🐕 แผนคำนวณกุนซือ (4 ช่อง)'}],label:'ข้าวเหนียววิเคราะห์แผน'};
+     this.broadcast();this.scheduleBots();return;}
+    var die=1+ri(6);R.die=die;R.awaiting=null;AU.s('roll');
+    this.broadcast();await sleep(540);await this.postRoll(r,die);return;}
+
+   if(A.kind==='dice'){var d=parseInt(opt.slice(2),10);R.die=d;R.awaiting=null;
+    this.broadcast();await sleep(360);await this.postRoll(r,d);return;}
+
+   if(A.kind==='coins'){var sp=parseInt(opt.slice(2),10);
+    r.coins-=sp;R.awaiting=null;this.broadcast();
+    if(sp>0){await this.cast(r,'จ่าย '+sp+' เหรียญ เดิน +'+sp);this.hit(pid,'💰 +'+sp,'ability');}
+    await this.doMove(r,(R.die||0)+sp);return;}
+
+   if(A.kind==='showoff'){R.awaiting=null;
+    if(opt==='show_yes'){var ex=1+ri(6);AU.s('roll');
+     if(ex===1){await this.cast(r,'อวดดีพลาด! ทอยได้ 1 อดเดิน!','bad');this.hit(pid,'🕶️ พลาด!','bad');
+      await this.endOfTurnPassive(r);return this.endTurn();}
+     var tot=(R.die||0)+ex;await this.cast(r,'อวดดีสำเร็จ! +'+ex+' รวมเดิน '+tot+' ช่อง!');
+     await this.doMove(r,tot);return;}
+    await this.doMove(r,R.die||1);return;}
+
+   if(A.kind==='avatar'){R.awaiting=null;var base=R.die||1;
+    if(opt==='av_spd'){await this.cast(r,'โหมดความเร็วแสง +2 ช่อง!');await this.doMove(r,base+2);return;}
+    if(opt==='av_star'){p.stars++;p.score++;await this.cast(r,'โหมดรัศมีดารา รับ ⭐+1 แต้ม!','star');
+     this.hit(pid,'⭐ +1 แต้ม','ability');await this.doMove(r,base);return;}
+    if(opt==='av_push'){var ld2=this.leaderOther(r);
+     if(ld2&&!this.immune(ld2,true)){ld2.pos=Math.max(0,ld2.pos-2);this.hit(ld2.pid,'🌟 -2 ช่อง','bad');}
+     await this.cast(r,'โหมดคลื่นกระแทก ผลักผู้นำ -2 ช่อง!');await this.doMove(r,base);return;}
+    return;}
+
+   if(A.kind==='target'){R.awaiting=null;this.broadcast();
+    if(opt!=='skip'){var t=this.racerOf(opt.slice(2));
+     await this.cast(r,'ผงเวทซุกซน!');
+     if(t&&!this.immune(t,true)){t.pos=Math.max(0,t.pos-3);
+      this.pushLog('🧚 '+p.name+' เสกให้ '+this.byPid(t.pid).name+' ถอยหลัง 3 ช่อง');
+      this.hit(t.pid,'🧚 −3 ช่อง','bad');}
+     this.broadcast();await sleep(700);}
+    await this.endOfTurnPassive(r);return this.endTurn();}
+  }catch(e){showErr('แก้ไขตา: '+e.message);
+   try{this.S.race.awaiting=null;this.endTurn();}catch(e2){}}
+  finally{this.resolving=false;}},
+
+ postRoll:async function(r,die){
+  var S=this.S,R=S.race,p=this.byPid(r.pid),c=this.activeChar(r),self=this;
+  this.pushLog('🎲 '+p.name+' ทอยได้ '+die);
+  var steps=die,note='',nd,total,cur,cnt,ahead,anyBehind,anyAhead;
+
+  /* Mush odd-roll absorb */
+  if(r.ch==='sw_mush'&&die%2===1){
+   var nr=this.nearestOther(r);if(nr){r.copy=this.activeChar(nr);steps+=2;
+    note='สปอร์กลายพันธุ์ดูดซับ '+chName(r.copy)+' และ +2 ช่อง!';c=r.copy;}}
+
+  switch(c){
+   case 'runner':steps=die+1;note='เร่งสปีด +1 ช่อง';break;
+   case 'golem':steps=3;note='ย่างก้าวศิลา เดิน 3 ช่อง';break;
+   case 'turtle':steps=4;note='คลานมั่นคง เดิน 4 ช่อง';break;
+   case 'treant':r.growth++;steps=1+r.growth;note='รากไม้เติบโต เดิน '+steps+' ช่อง';break;
+   case 'ninja':if(die%2===1){steps=die*2;note='เลขคี่! ทะยานสองเท่า = '+steps;}break;
+   case 'werewolf':if(die%2===0){steps=die*2;note='เลขคู่! พลังจันทรา สองเท่า = '+steps;}break;
+   case 'rabbit':if(die===1){steps=0;await this.applyTrip(r,'self');note='ออกตัวพลาด สะดุดล้ม!';}
+    else{steps=die*2;note='กระโจนสองเท่า = '+steps;}break;
+   case 'dwarf':if(die<3){steps=3;note='ขุดฝ่าไป ขั้นต่ำ 3 ช่อง';}break;
+   case 'ghost':if(die===1){steps=6;note='หลอนข้ามมิติ เดิน 6 ช่อง';}break;
+   case 'priest':ahead=R.racers.filter(function(x){return x!==r&&(x.finished||x.pos>r.pos);}).length;
+    if(ahead>0){steps=die+ahead;note='แสงศักดิ์สิทธิ์ +'+ahead+' ช่อง';}break;
+   case 'knight':anyBehind=R.racers.some(function(x){return x!==r&&self.isActive(x)&&x.pos<r.pos;});
+    if(!anyBehind){steps=die+2;note='ฮึดสู้จากอันดับท้าย +2 ช่อง';}break;
+   case 'sylph':total=die;cur=die;cnt=0;
+    while(cur>=5&&cnt<5){nd=1+ri(6);total+=nd;cnt++;cur=nd;this.pushLog('🍃 ทอยซ้ำได้ '+nd);}
+    steps=total;if(cnt>0)note='กระแสลมพัดต่อ! รวม '+total+' ช่อง';break;
+   case 'merchant':if(r.coins>0){var opts=[],mx=Math.min(3,r.coins);
+    for(var k=0;k<=mx;k++)opts.push({id:'c:'+k,label:(k===0?'ไม่จ่ายเหรียญ':'จ่าย '+k+' เหรียญ (+'+k+')')});
+    R.awaiting={pid:r.pid,kind:'coins',options:opts,label:'มี '+r.coins+' เหรียญ'};
+    this.broadcast();this.scheduleBots();return;}break;
+
+   /* Second Wind Post-Roll Abilities */
+   case 'sw_blunder':
+    anyBehind=R.racers.some(function(x){return x!==r&&self.isActive(x)&&x.pos<r.pos;});
+    anyAhead=R.racers.some(function(x){return x!==r&&self.isActive(x)&&x.pos>r.pos;});
+    if(!anyBehind){steps=die*2;note='หมาจักรกลฮึดท้ายตาราง x2 = '+steps+' ช่อง!';}
+    else if(!anyAhead){steps=Math.max(1,die-1);note='นำโด่งเครื่องสะดุด -1 ช่อง';}break;
+   case 'sw_icarus':
+    if(die===6&&r.pos>=14){steps=0;await this.applyTrip(r,'self');note='บินใกล้ดวงอาทิตย์เกินไป! ปีกไหม้สะดุดล้ม!';}
+    else{steps=die+4;note='ปีกสุริยันทะยาน +4 = '+steps+' ช่อง!';}break;
+   case 'sw_mole':
+    var shared=R.racers.some(function(x){return x!==r&&self.isActive(x)&&x.pos===r.pos;});
+    if(!shared&&die<5){steps=5;note='ขุดอุโมงค์ไร้คนกวน เดินคงที่ 5 ช่อง!';}break;
+   case 'sw_nemesis':
+    var riv=this.leaderOther(r);
+    if(riv&&(riv.pos-r.pos)>die){steps=die+3;note='ไล่ล่าคู่อาฆาต พุ่งเพิ่ม +3 ช่อง!';}break;
+   case 'sw_overtaker':
+    ahead=Math.min(3,R.racers.filter(function(x){return x!==r&&self.isActive(x)&&x.pos>r.pos;}).length);
+    if(ahead>0){steps=die+ahead;note='จอมแซงเร่งเครื่อง +'+ahead+' ช่อง';}break;
+   case 'sw_rerunner':
+    steps=die+1;note='ทวนเวลาเร่งก้าว +1 ช่อง';break;
+   case 'sw_speeddemon':
+    steps=die+(r.demonBoost?5:2);
+    note=r.demonBoost?'เร่งอสูรทะลวง +5 ช่อง!':'ก้าวอสูร +2 ช่อง';break;
+   case 'sw_showoff':
+    R.awaiting={pid:r.pid,kind:'showoff',options:[{id:'show_no',label:'เดินปกติ '+die+' ช่อง'},{id:'show_yes',label:'🕶️ ทอยเบิ้ลอวดดี! (ออก 1 อดเดิน)'}],label:'อวดดีหรือไม่?'};
+    this.broadcast();this.scheduleBots();return;
+   case 'sw_avatar':
+    R.awaiting={pid:r.pid,kind:'avatar',options:[{id:'av_spd',label:'⚡ พุ่ง +2 ช่อง'},{id:'av_star',label:'⭐ รับ +1 คะแนน'},{id:'av_push',label:'💥 ผลักผู้นำ -2 ช่อง'}],label:'เลือกโหมดอวตาร'};
+    this.broadcast();this.scheduleBots();return;
+
+   /* Pets Post-Roll Abilities */
+   case 'pet_shabu':
+    if(r.shabuBlitz){steps=die+2;note='ชาบูพุ่งทะลวง +2 ช่อง!';}break;
+   case 'pet_chaokuay':
+    var crowd=Math.min(3,R.racers.filter(function(x){return x!==r&&self.isActive(x)&&Math.abs(x.pos-r.pos)<=3;}).length);
+    if(crowd>0){steps=die+crowd;note='เฉาก๊วยคึกคักท่ามกลางฝูงชน +'+crowd+' ช่อง!';}break;
+   case 'pet_sumo':
+    steps=die+1;note='เจ๊ซูโม่ก้าวขาโหด +1 ช่อง';break;
+  }
+  if(r.hasMount){steps+=2;note=(note?note+' · ':'')+'🐗 ขี่หมูป่า +2';}
+  if(r.ch==='sw_understudy'){steps+=1;}
+  /* Null suppression check */
+  var nullAhead=R.racers.some(function(x){return x!==r&&self.isActive(x)&&self.activeChar(x)==='sw_null'&&x.pos>r.pos&&(x.pos-r.pos)<=3;});
+  if(nullAhead&&!this.immune(r,false)&&steps>1){steps=Math.max(1,steps-1);this.pushLog('🚫 สนามพลังของ นัล ลดความเร็วของ '+p.name+' ลง 1 ช่อง');}
+
+  if(note){await this.cast(r,note,(steps===0)?'bad':'ability');this.broadcast();}
+  await this.doMove(r,steps);},
+
+ doMove:async function(r,steps){
+  var S=this.S,R=S.race,p=this.byPid(r.pid),c=this.activeChar(r),self=this;
+  R.awaiting=null;
+  if(steps<=0){this.broadcast();await sleep(400);await this.endOfTurnPassive(r);return this.endTurn();}
+  var from=r.pos,to=Math.min(GOAL,from+steps);
+  var passed=R.racers.filter(function(x){return x!==r&&self.isActive(x)&&x.pos>from&&x.pos<to;});
+  r.pos=to;AU.s('run');this.broadcast();
+  await sleep(Math.min(820,380+Math.abs(to-from)*85));
+
+  /* ON-PASS TRIGGERS */
+  if(passed.length){
+   if(c==='thief'){await this.cast(r,'ฉกระยะคนที่แซง!');
+    passed.forEach(function(x){if(!self.immune(x,true)){x.pos=Math.max(0,x.pos-1);self.hit(x.pid,'🥷 −1 ช่อง','bad');}});
+    this.broadcast();await sleep(650);}
+   else if(c==='vampire'){var g=passed.length;await this.cast(r,'ดูดพลัง +'+g+' ช่อง');
+    r.pos=Math.min(GOAL,r.pos+g);this.hit(r.pid,'🧛 +'+g,'ability');this.broadcast();await sleep(680);}
+   else if(c==='icegiant'){await this.cast(r,'ลมหายใจน้ำแข็ง!','bad');
+    for(var ig=0;ig<passed.length;ig++)await this.applyTrip(passed[ig],'skill');
+    this.broadcast();await sleep(650);}
+   else if(c==='sw_fang'&&steps===4){
+    var vic=passed[0];await this.cast(r,'เขี้ยวทมิฬฝังรอยกัด!','bad');
+    if(!this.immune(vic,false)){
+     if(vic.bitten){vic.eliminated=true;this.hit(vic.pid,'🦇 คัดออก!','bad');
+      this.pushLog('🦇 '+this.byPid(vic.pid).name+' ถูกกัดซ้ำและถูกคัดออกจากเลกนี้!');}
+     else{vic.bitten=true;vic.ch='sw_fang';this.hit(vic.pid,'🦇 ติดเชื้อเขี้ยวทมิฬ!','bad');
+      this.pushLog('🦇 '+this.byPid(vic.pid).name+' ถูกกัดกลายเป็นเขี้ยวทมิฬ!');}
+     this.broadcast();await sleep(700);}}
+   else if(c==='sw_overtaker'){
+    r.pos=Math.min(GOAL,r.pos+1);this.hit(r.pid,'🏎️ แซงพุ่ง +1!','ability');this.broadcast();await sleep(520);}
+   else if(c==='sw_streaker'&&r.ptsEarned<3){
+    r.ptsEarned++;p.stars++;p.score++;r.pos=Math.min(GOAL,r.pos+1);
+    await this.cast(r,'วิ่งฝ่าฝูงชน รับ ⭐+1 แต้ม & พุ่ง +1!','star');
+    this.hit(r.pid,'⭐ +1 แต้ม','ability');this.broadcast();await sleep(650);}
+   else if(c==='pet_shabu'&&r.shabuBlitz){
+    var pv=passed[0];await this.cast(r,'ชาบูพุ่งชนป่วน!','bad');
+    if(!this.immune(pv,true)){pv.pos=Math.max(0,pv.pos-1);await this.applyTrip(pv,'skill');}
+    this.broadcast();await sleep(650);}
+   else if(c==='pet_khaonueng'&&r.ptsEarned<1){
+    r.ptsEarned++;p.stars++;p.score++;this.hit(r.pid,'🦮 อบอุ่นใจ ⭐+1','ability');AU.s('star');}
+  }
+  if(c==='sw_speeddemon'&&r.demonBoost&&(R.die===1||R.die===2)){
+   await this.applyTrip(r,'self');this.pushLog('🔥 สปีดดีมอนเครื่องร้อนจัดสะดุดล้มหลังวิ่ง!');}
+  await this.afterLanding(r,false);},
+
+ afterLanding:async function(r,fromSwap){
+  var S=this.S,R=S.race,p=this.byPid(r.pid),c=this.activeChar(r),self=this;
+  if(++R.loopGuard>8)return this.endTurn();
+  if(r.pos>=GOAL){await this.finishRacer(r);return this.endTurn();}
+  var same=R.racers.filter(function(x){return x!==r&&self.isActive(x)&&x.pos===r.pos;});
+
+  /* Hog Knight mount transfer on shared space */
+  if(same.length){
+   if(r.hasMount&&r.ch!=='sw_hogknight'){r.hasMount=false;same[0].hasMount=true;
+    this.pushLog('🐗 '+this.byPid(same[0].pid).name+' แย่งหมูป่าไปขี่!');}
+   else{same.forEach(function(x){if(x.hasMount&&!r.hasMount){x.hasMount=false;r.hasMount=true;
+    self.pushLog('🐗 '+p.name+' แย่งหมูป่ามาขี่ (+2 ช่องทุกตา)!');}});}
+  }
+
+  /* ON-STOP / SHARED SPACE TRIGGERS */
+  if(same.length&&!fromSwap){
+   if(c==='assassin'){await this.cast(r,'ลอบสังหาร!','bad');
+    same.forEach(function(x){if(!self.immune(x,true)){x.pos=0;self.hit(x.pid,'🗡️ กลับจุดเริ่ม','bad');}});
+    this.broadcast();await sleep(750);}
+   else if(c==='giant'){await this.cast(r,'ทุบพื้นสะเทือน!','bad');
+    same.forEach(function(x){if(!self.immune(x,true)){x.pos=Math.max(0,x.pos-3);self.hit(x.pid,'👹 −3 ช่อง','bad');}});
+    this.broadcast();await sleep(700);}
+   else if(c==='icegiant'){await this.cast(r,'เยือกแข็งทั้งช่อง!','bad');
+    for(var j=0;j<same.length;j++)await this.applyTrip(same[j],'skill');
+    this.broadcast();await sleep(650);}
+   else if(c==='bee'||c==='sw_hopfrog'){
+    var jmp=2;await this.cast(r,c==='sw_hopfrog'?'กบกระโดดชิ่ง +2 ช่อง!':'บินต่อ +2 ช่อง!');
+    r.pos=Math.min(GOAL,r.pos+jmp);this.hit(r.pid,'+'+jmp+' ช่อง','ability');this.broadcast();await sleep(620);
+    if(r.pos>=GOAL){await this.finishRacer(r);return this.endTurn();}}
+   else if(c==='sw_hotel'){
+    await this.cast(r,'แกรนด์โฮเทลเก็บค่าที่พัก ⭐+1!','star');
+    if(r.ptsEarned<3){r.ptsEarned++;p.stars++;p.score++;}
+    for(var h=0;h<same.length;h++)await this.applyTrip(same[h],'skill');
+    this.broadcast();await sleep(680);}
+   for(var i=0;i<same.length;i++){
+    if(this.activeChar(same[i])==='turtle'&&!r.tripped){
+     await this.applyTrip(r,'skill');this.skill(same[i].pid,'turtle','🐢 เกราะสะท้อน!');
+     this.broadcast();await sleep(650);}}
+  }
+
+  /* Salapao proximity panic reflex (anyone within 2 spaces) */
+  R.racers.forEach(function(x){
+   if(x!==r&&self.isActive(x)&&self.activeChar(x)==='pet_salapao'&&Math.abs(x.pos-r.pos)<=1&&x.turns<12){
+    x.pos=Math.min(GOAL,x.pos+2);self.hit(x.pid,'🐶 ตกใจพุ่ง +2!','ability');
+    self.pushLog('🐶 ซาลาเปาตกใจที่มีคนมาใกล้ วิ่งหนีไปข้างหน้า +2 ช่อง!');}
+  });
+
+  /* POST-MOVE POSITIONAL ABILITIES */
+  if(c==='princess'){
+   var ch2=R.racers.filter(function(x){return x!==r&&self.isActive(x)&&x.pos>r.pos&&x.pos-r.pos<=3;});
+   if(ch2.length){await this.cast(r,'เสน่ห์สะกดใจ!');
+    ch2.forEach(function(x){if(!self.immune(x,true)){x.pos=r.pos;self.hit(x.pid,'👑 ถูกดึง','ability');}});
+    this.broadcast();await sleep(700);}}
+  else if(c==='dragon'){
+   var near=R.racers.filter(function(x){return x!==r&&self.isActive(x)&&Math.abs(x.pos-r.pos)<=2;});
+   if(near.length){await this.cast(r,'พ่นเปลวเพลิง!','bad');
+    near.forEach(function(x){if(!self.immune(x,true)){x.pos=Math.max(0,x.pos-2);self.hit(x.pid,'🔥 −2 ช่อง','bad');}});
+    this.broadcast();await sleep(700);}}
+  else if(c==='sw_critic'){
+   var front=R.racers.filter(function(x){return x!==r&&self.isActive(x)&&x.pos>r.pos;}).sort(function(a,b){return a.pos-b.pos;})[0];
+   if(front){await this.cast(r,'วิจารณ์แสบทรวง!','bad');
+    if(!this.immune(front,true)){front.pos=Math.max(0,front.pos-2);this.hit(front.pid,'🧐 -2 ช่อง','bad');}
+    r.pos=Math.min(GOAL,r.pos+1);this.broadcast();await sleep(650);}}
+  else if(c==='sw_saboteur'){
+   var sab=R.racers.filter(function(x){return x!==r&&self.isActive(x)&&x.pos>r.pos&&(x.pos-r.pos)<=2;});
+   if(sab.length){await this.cast(r,'ระเบิดควันวินาศกรรม!','bad');
+    sab.forEach(function(x){if(!self.immune(x,true)){x.pos=Math.max(0,x.pos-3);self.hit(x.pid,'💣 -3 ช่อง','bad');}});
+    this.broadcast();await sleep(680);}}
+  else if(c==='sw_stepdad'){
+   var nb=this.nearestOther(r);
+   if(nb){nb.pos=Math.min(GOAL,nb.pos+1);this.hit(nb.pid,'🧔 +1 ช่อง','ability');}
+   r.pos=Math.min(GOAL,r.pos+2);if(r.ptsEarned<2){r.ptsEarned++;p.stars++;p.score++;}
+   await this.cast(r,'ซัพพอร์ตเต็มสูบ! พุ่ง +2 & รับ ⭐+1');this.broadcast();await sleep(650);}
+  else if(c==='sw_stunner'){
+   var stn=R.racers.filter(function(x){return x!==r&&self.isActive(x)&&Math.abs(x.pos-r.pos)<=1;});
+   if(stn.length){await this.cast(r,'พริบตาสะกดทัพ!','bad');
+    for(var s1=0;s1<stn.length;s1++)await this.applyTrip(stn[s1],'skill');
+    this.broadcast();await sleep(650);}}
+  else if(c==='sw_tail'){
+   var tf=R.racers.filter(function(x){return x!==r&&self.isActive(x)&&x.pos>r.pos&&(x.pos-r.pos)<=4;}).sort(function(a,b){return b.pos-a.pos;})[0];
+   if(tf&&tf.pos-1>r.pos){r.pos=tf.pos-1;await this.cast(r,'หางเงาเกาะติดไปช่อง '+r.pos+'!');this.broadcast();await sleep(600);}}
+  else if(c==='sw_hose'){
+   var hs=R.racers.filter(function(x){return x!==r&&self.isActive(x)&&x.pos>r.pos&&(x.pos-r.pos)<=3;});
+   if(hs.length){await this.cast(r,'ฉีดน้ำแรงดันสูง!','bad');
+    for(var h2=0;h2<hs.length;h2++){if(!this.immune(hs[h2],true))hs[h2].pos=Math.max(0,hs[h2].pos-1);await this.applyTrip(hs[h2],'skill');}
+    this.broadcast();await sleep(680);}}
+  else if(c==='pet_khaoniew'){
+   var alone=!R.racers.some(function(x){return x!==r&&self.isActive(x)&&x.pos===r.pos;});
+   if(alone&&r.pos<GOAL){r.pos=Math.min(GOAL,r.pos+1);this.hit(r.pid,'🐕 แผนสมบูรณ์ +1','ability');this.broadcast();await sleep(480);}}
+  else if(c==='pet_khaonueng'){
+   var lastR=R.racers.filter(function(x){return x!==r&&self.isActive(x);}).sort(function(a,b){return a.pos-b.pos;})[0];
+   if(lastR){lastR.pos=Math.min(GOAL,lastR.pos+1);this.hit(lastR.pid,'🦮 กำลังใจ +1','ability');}
+   r.pos=Math.min(GOAL,r.pos+2);await this.cast(r,'ข้าวนึ่งส่งพลังใจ & วิ่งพุ่ง +2 ช่อง!');this.broadcast();await sleep(620);}
+  else if(c==='pet_chaokuay'){
+   var nearC=R.racers.some(function(x){return x!==r&&self.isActive(x)&&Math.abs(x.pos-r.pos)<=1;});
+   if(nearC&&r.ptsEarned<2){r.ptsEarned++;p.stars++;p.score++;await this.cast(r,'เฉาก๊วยโชว์ลีลาเรียกเสียงเชียร์ ⭐+1!','star');this.broadcast();await sleep(580);}}
+  else if(c==='pet_taro'){
+   var pkr=R.racers.filter(function(x){return x!==r&&self.isActive(x)&&x.pos>=r.pos&&(x.pos-r.pos)<=2;}).sort(function(a,b){return b.pos-a.pos;})[0];
+   if(pkr){r.pos=Math.min(GOAL,pkr.pos+1);await this.cast(r,'ทาโร่กระโดดชิ่งข้ามหัวไปช่อง '+r.pos+'!');this.broadcast();await sleep(620);}}
+  else if(c==='pet_sumo'){
+   var swat=R.racers.filter(function(x){return x!==r&&self.isActive(x)&&(x.pos===r.pos||x.pos===r.pos+1);});
+   if(swat.length){await this.cast(r,'อุ้งเท้าสามสีตบพิฆาต!','bad');
+    for(var sm=0;sm<swat.length;sm++){if(!this.immune(swat[sm],true))swat[sm].pos=Math.max(0,swat[sm].pos-2);await this.applyTrip(swat[sm],'skill');}
+    this.broadcast();await sleep(680);}}
+
+  if(r.pos>=GOAL){await this.finishRacer(r);return this.endTurn();}
+  await this.spaceEffect(r);
+  if(r.finished||r.eliminated)return this.endTurn();
+
+  if(c==='fairy'){
+   var others=R.racers.filter(function(x){return x!==r&&self.isActive(x);});
+   if(others.length){var opts=[{id:'skip',label:'ไม่ใช้ความสามารถ'}];
+    others.sort(function(a,b){return b.pos-a.pos;}).forEach(function(x){
+     opts.push({id:'t:'+x.pid,label:'🧚 ส่ง '+self.byPid(x.pid).name+' ถอย 3 (ช่อง '+x.pos+')'});});
+    R.awaiting={pid:r.pid,kind:'target',options:opts,label:'เลือกเป้าหมาย'};
+    this.broadcast();this.scheduleBots();return;}}
+  await this.endOfTurnPassive(r);
+  return this.endTurn();},
+
+ spaceEffect:async function(r){
+  var R=this.S.race,p=this.byPid(r.pid),sp=spaceAt(R.track,r.pos);
+  if(!sp)return;
+  if(sp.t==='arrow'){r.pos=clamp(r.pos+sp.v,0,GOAL);
+   this.pushLog('➡️ '+p.name+' เหยียบช่องกระแสลม '+(sp.v>0?'+':'')+sp.v+' ช่อง');
+   this.hit(r.pid,(sp.v>0?'➡️ +'+sp.v:'⬅️ '+sp.v)+' ช่อง',sp.v>0?'ability':'bad');
+   AU.s(sp.v>0?'ability':'bad');this.broadcast();await sleep(720);
+   if(r.pos>=GOAL)await this.finishRacer(r);}
+  else if(sp.t==='trip'){
+   var tripped=await this.applyTrip(r,'space');
+   if(tripped){this.pushLog('💥 '+p.name+' เหยียบช่องสะดุดและล้มลง');AU.s('bad');}
+   this.broadcast();await sleep(660);
+   if(r.pos>=GOAL)await this.finishRacer(r);}
+  else if(sp.t==='star'){p.stars++;p.score++;
+   this.pushLog('⭐ '+p.name+' เก็บคริสตัลอีเทอร์ได้ +1 คะแนน!');
+   this.hit(r.pid,'⭐ +1 คะแนน','ability');AU.s('star');this.broadcast();await sleep(660);}},
+
+ endOfTurnPassive:async function(r){
+  var R=this.S.race,c=this.activeChar(r),p=this.byPid(r.pid),self=this;
+  if(c==='storm'){var L=this.leaderOther(r);
+   if(L&&L.pos>0){await this.cast(r,'เรียกสายฟ้าฟาดผู้นำ!','bad');
+    if(!this.immune(L,true)){L.pos=Math.max(0,L.pos-1);this.hit(L.pid,'⚡ −1 ช่อง','bad');}
+    this.broadcast();await sleep(640);}}
+  else if(c==='sw_gloth'){
+   var anyB=R.racers.some(function(x){return x!==r&&self.isActive(x)&&x.pos<r.pos;});
+   if(!anyB&&r.ptsEarned<4){r.ptsEarned++;p.stars++;p.score++;
+    await this.cast(r,'สลอธทองคำรั้งท้ายรับ ⭐+1 คะแนน!','star');this.hit(r.pid,'🦥 ⭐+1','ability');this.broadcast();await sleep(600);}}
+  else if(c==='sw_pooper'){
+   var counts={};R.racers.forEach(function(x){if(self.isActive(x)&&x.pos!==r.pos)counts[x.pos]=(counts[x.pos]||0)+1;});
+   var hitAny=false;R.racers.forEach(function(x){if(self.isActive(x)&&x.pos!==r.pos&&counts[x.pos]>=2&&!self.immune(x,true)){
+    x.pos=Math.max(0,x.pos-2);self.hit(x.pid,'🎉 -2 ช่อง','bad');hitAny=true;}});
+   if(hitAny){await this.cast(r,'จอมกร่อยล่มปาร์ตี้! กลุ่มนักวิ่งถอย -2','bad');this.broadcast();await sleep(620);}}
+  else if(c==='sw_soulmate'){
+   var sm=R.racers.filter(function(x){return x!==r&&self.isActive(x)&&x.pos>r.pos;}).sort(function(a,b){return a.pos-b.pos;})[0];
+   if(sm){var step=Math.min(3,sm.pos-r.pos);r.pos=Math.min(GOAL,r.pos+step);
+    await this.cast(r,'สายใยโซลเมทดึงตามไป +' +step+' ช่อง!');this.broadcast();await sleep(600);
+    if(r.pos>=GOAL)await this.finishRacer(r);}}
+  else if(c==='sw_spoilsport'){
+   var hi=this.leaderOther(r);
+   if(hi&&hi.pos>=18){await this.cast(r,'กติกาวิปริต! ดึงผู้นำ -2 & พุ่ง +3!','bad');
+    if(!this.immune(hi,true))hi.pos=Math.max(0,hi.pos-2);
+    r.pos=Math.min(GOAL,r.pos+3);this.broadcast();await sleep(650);
+    if(r.pos>=GOAL)await this.finishRacer(r);}}
+ },
+
+ finishRacer:async function(r){var R=this.S.race,p=this.byPid(r.pid);
+  if(r.finished)return;
+  r.finished=true;r.pos=GOAL;R.finished++;r.rank=R.finished;R.ranks.push(r.pid);
+  if(this.activeChar(r)==='sw_hopfrog'&&r.rank===2){p.stars++;p.score++;this.pushLog('🐸 กบกระโดดเข้าที่ 2 รับโบนัส ⭐+1 แต้ม!');}
+  AU.s('finish');
+  this.pushLog('🏁 '+p.name+' เข้าเส้นชัยเป็นอันดับที่ '+r.rank+'!');
+  this.hit(r.pid,(r.rank===1?'🥇':'🥈')+' เข้าเส้นชัย!','finish');
+  this.broadcast();await sleep(1050);},
+
+ endTurn:async function(){try{
+  var S=this.S;if(S.phase!=='race')return;
+  var R=S.race,self=this,un=R.racers.filter(function(x){return self.isActive(x);});
+  if(R.finished>=2||un.length===0)return this.endRace();
+  if(R.finished===1&&un.length===1){
+   this.pushLog('🏁 เหลือนักวิ่งในสนามคนเดียว — ได้อันดับ 2 โดยปริยาย');
+   await this.finishRacer(un[0]);return this.endRace();}
+  R.idx=(R.idx+1)%R.order.length;
+  setTimeout(function(){self.beginTurn();},240);
+ }catch(e){showErr('จบตา: '+e.message);}},
+
+ endRace:async function(){try{
+  var S=this.S,R=S.race,self=this;
+  if(S.phase==='raceend'||S.phase==='result'||S.phase==='gameend')return;
+  S.phase='raceend';
+  var gi=clamp(S.raceNum-1,0,3),rows=[];
+  R.ranks.forEach(function(pid,i){var p=self.byPid(pid),rr=self.racerOf(pid);
+   var pts=(i===0?GOLD[gi]:(i===1?SILVER[gi]:0));
+   p.score+=pts;if(i===0)p.golds++;else if(i===1)p.silvers++;
+   recRaceFinish(rr.ch,i+1);
+   rows.push({pid:pid,name:p.name,color:p.color,ch:(rr.hatched||rr.ch),rank:i+1,pts:pts,pos:GOAL});});
+  R.racers.forEach(function(x){
+   /* Re-Runner returns to hand if not 1st! */
+   if(x.ch==='sw_rerunner'&&x.rank!==1&&!x._refunded){
+    x._refunded=true;var pp=self.byPid(x.pid),ui=pp.used.indexOf('sw_rerunner');
+    if(ui>=0){pp.used.splice(ui,1);self.pushLog('⏳ รีรันเนอร์ของ '+pp.name+' ย้อนเวลากลับเข้าทีม ใช้ซ้ำในเลกหน้าได้!');}}
+   if(R.ranks.indexOf(x.pid)<0){var p=self.byPid(x.pid);
+    recRaceFinish(x.ch,0);
+    rows.push({pid:x.pid,name:p.name,color:p.color,ch:(x.hatched||x.ch),rank:0,pts:0,pos:x.pos});}
+  });
+  rows.sort(function(a,b){if(a.rank&&b.rank)return a.rank-b.rank;
+   if(a.rank)return -1;if(b.rank)return 1;return b.pos-a.pos;});
+  var fin=(S.raceNum>=4);
+  S.lastResult={race:S.raceNum,rows:rows,final:fin,
+   standings:S.players.slice().sort(function(a,b){return b.score-a.score||b.golds-a.golds||b.silvers-a.silvers;})
+    .map(function(p){return {pid:p.pid,name:p.name,color:p.color,score:p.score,golds:p.golds,silvers:p.silvers,stars:p.stars};})};
+  S.phase=fin?'gameend':'result';S.gameOver=fin;
+  this.pushLog(fin?'🏆 จบการแข่งขันแคมเปญ 4 เลก!':'🏅 สรุปผลเลกที่ '+S.raceNum);
+  AU.s(fin?'victory':'finish');await sleep(850);
+  this.broadcast();this.scheduleBots();
+ }catch(e){showErr('สรุปผล: '+e.message);}},
+ nextRace:function(){if(this.S.phase!=='result')return;this.startSelect();},
+
+ /* ========== AI SYSTEM (SUPPORTS ALL 71 CHARACTERS & 3 DIFFICULTIES) ========== */
+ scheduleBots:function(){var self=this,S=this.S;
+  if(this.botTimer){clearTimeout(this.botTimer);this.botTimer=null;}
+  if(!this.on||!S)return;
+  if(S.phase==='draft'){var p=this.byPid(S.draft.order[S.draft.idx]);
+   if(p&&(p.bot||p.auto))this.botTimer=setTimeout(function(){
+    if(S.phase==='draft'&&S.draft.order[S.draft.idx]===p.pid)self.botDraft(p);},520+ri(380));
+   return;}
+  if(S.phase==='select'){S.players.forEach(function(p,i){
+    if((p.bot||p.auto)&&!S.secret[p.pid])setTimeout(function(){
+     if(S.phase==='select'&&!S.secret[p.pid])self.botSelect(p);},520+i*240+ri(420));});
+   return;}
+  if(S.phase==='race'&&S.race&&S.race.awaiting){
+   var a=S.race.awaiting,pp=this.byPid(a.pid);
+   if(pp&&(pp.bot||pp.auto))this.botTimer=setTimeout(function(){
+    if(S.phase==='race'&&S.race.awaiting&&S.race.awaiting.pid===pp.pid)self.botAct(pp,S.race.awaiting);},640+ri(480));
+   return;}
+  if(S.phase==='result'){var h=S.players[0];
+   if(h&&(h.bot||h.auto))this.botTimer=setTimeout(function(){self.nextRace();},2600);}},
+
+ botDraft:function(p){var pool=this.S.draft.pool;if(!pool.length)return;
+  var diff=CFG.aiDiff||'tactical';
+  var scored=pool.map(function(id){
+   var c=CH[id],s=c.r*10;
+   if(diff==='grandmaster'){
+    if(c.tp==='warp'||c.tp==='speed')s+=8;
+    if(p.team.some(function(x){return CH[x].tp===c.tp;}))s-=5;
+   }else if(diff==='normal'){s+=ri(25);}
+   else{s+=ri(10);}
+   return {id:id,s:s};
+  }).sort(function(a,b){return b.s-a.s;});
+  this.draftPick(p.pid,scored[0].id);},
+
+ botSelect:function(p){var S=this.S,tr=trackOf(S.raceNum);
+  var av=p.team.filter(function(c){return p.used.indexOf(c)<0;});
+  if(!av.length)return;
+  var so=av.slice().sort(function(a,b){
+   var sa=CH[a].r,sb=CH[b].r;
+   if(tr==='wild'){if(a==='sw_penguin'||a==='pet_salapao'||a==='pet_taro')sa+=3;if(b==='sw_penguin'||b==='pet_salapao'||b==='pet_taro')sb+=3;}
+   if(S.raceNum===1&&a==='sw_rerunner')sa+=4;
+   return sb-sa;});
+  var ch=(S.raceNum>=3||CFG.aiDiff==='grandmaster')?so[0]:pick(so);
+  this.selectRacer(p.pid,ch);},
+
+ botAct:function(p,A){var self=this,R=this.S.race,r=this.racerOf(p.pid);
+  if(!r)return;
+  var choice=A.options[0].id,best,i;
+  if(A.kind==='pre'){
+   var king=A.options.filter(function(o){return o.id==='kingtrip';})[0];
+   if(king){var nearCnt=R.racers.filter(function(x){return x!==r&&self.isActive(x)&&Math.abs(x.pos-r.pos)<=3;}).length;
+    if(nearCnt>=1||r.pos>=15){this.raceAction(p.pid,'kingtrip');return;}}
+   var chOpt=A.options.filter(function(o){return o.id.indexOf('cheetah:')===0;});
+   if(chOpt.length){this.raceAction(p.pid,r.pos>=18?'cheetah:4':'cheetah:4');return;}
+   var dm=A.options.filter(function(o){return o.id==='demon'||o.id==='shabu_blitz';})[0];
+   if(dm){this.raceAction(p.pid,dm.id);return;}
+   var sw=A.options.filter(function(o){return o.id.indexOf('swap:')===0||o.id.indexOf('diva:')===0;});
+   best=null;sw.forEach(function(o){var t=self.racerOf(o.id.slice(5));
+    if(t&&(!best||t.pos>best.t.pos))best={o:o,t:t};});
+   if(best&&best.t.pos-r.pos>=3)choice=best.o.id;
+  }else if(A.kind==='dice'){
+   var vs=A.options.map(function(o){return parseInt(o.id.slice(2),10);});
+   var c=this.activeChar(r),sc=function(v){
+    if(c==='ninja'&&v%2===1)return v*2;
+    if(c==='werewolf'&&v%2===0)return v*2;
+    if(c==='rabbit')return v===1?-5:v*2;return v;};
+   choice='d:'+(sc(vs[0])>=sc(vs[1])?vs[0]:vs[1]);
+  }else if(A.kind==='coins'){
+   var near=(r.pos+(R.die||0)+3)>=GOAL;
+   var mx=A.options[A.options.length-1];
+   choice=near?mx.id:(r.coins>=3?'c:'+Math.min(2,r.coins):'c:0');
+   var has=false;for(i=0;i<A.options.length;i++)if(A.options[i].id===choice)has=true;
+   if(!has)choice=A.options[0].id;
+  }else if(A.kind==='showoff'){
+   choice=(R.die&&R.die<=3&&r.pos<18)?'show_yes':'show_no';
+  }else if(A.kind==='avatar'){
+   choice=(r.pos+(R.die||0)+2>=GOAL)?'av_spd':(r.pos<10?'av_spd':'av_star');
+  }else if(A.kind==='target'){
+   best=null;A.options.forEach(function(o){if(o.id.indexOf('t:')!==0)return;
+    var t=self.racerOf(o.id.slice(2));if(t&&(!best||t.pos>best.t.pos))best={o:o,t:t};});
+   choice=best?best.o.id:'skip';
+  }
+  this.raceAction(p.pid,choice);}
+};
+
+/* ========== CLIENT ========== */
+var CLIENT={myPid:null,view:null,lastSeq:-1,seq:0,myPickTemp:null,
+ reset:function(){this.myPid=null;this.view=null;this.lastSeq=-1;this.seq=0;this.myPickTemp=null;
+  UI.boardKey='';UI.gridKey='';UI.teamKey='';UI.resetAnim();},
+ send:function(a){this.seq++;
+  if(HOST.on&&(GAME.mode==='solo'||NET.isHost))HOST.handleAction(this.myPid,a);
+  else NET.sendToHost({t:'action',seq:this.seq,a:a});},
+ onHostMessage:function(m){if(!m)return;
+  if(m.t==='welcome'){this.myPid=m.pid;GAME.code=m.code;
+   try{sessionStorage.setItem('ad_name',GAME.myName);sessionStorage.setItem('ad_code',m.code);}catch(e){}
+   if(m.rejoin)toast('เชื่อมต่อกลับเข้าเกมแล้ว');return;}
+  if(m.t==='deny'){toast(m.msg||'เข้าร่วมไม่ได้');showScreen('sc-menu');return;}
+  if(m.t==='fx'){UI.spawnFx(m.pid,m.txt,m.kind);return;}
+  if(m.t==='skill'){UI.castFx(m.pid,m.ch,m.txt);return;}
+  if(m.t==='state'){
+   if(typeof m.stateSeq==='number'){if(m.stateSeq<=this.lastSeq)return;this.lastSeq=m.stateSeq;}
+   if(this.view&&this.view.phase!=='select'&&m.view.phase==='select')this.myPickTemp=null;
+   this.view=m.view;UI.render(m.view);return;}},
+ onDisconnected:function(){
+  if(!GAME.code||GAME.mode!=='online'||NET.isHost)return;
+  toast('การเชื่อมต่อหลุด — กำลังเชื่อมต่อใหม่อัตโนมัติ…');
+  var n=GAME.myName,c=GAME.code;
+  setTimeout(function(){NET.destroy();
+   NET.join(c,n,function(err){toast(err?('เชื่อมต่อใหม่ไม่สำเร็จ: '+err):'เชื่อมต่อกลับสำเร็จ');});},1800);}
+};
+/* ========== UI & PRESENTATION ENGINE ========== */
+var GAME={mode:null,myName:'',code:null,botCount:4};
+var DRAFT_FILTER={cat:'all',q:''};
+var CODEX_FILTER={cat:'all',tp:'all',q:''};
+
+function showScreen(id){var ss=document.querySelectorAll('.screen');
+ for(var i=0;i<ss.length;i++)ss[i].classList.toggle('active',ss[i].id===id);
+ if(id==='sc-race')setTimeout(function(){UI.fitBoard();},30);}
+
+function openCharDetail(id){
+ var c=CH[id];if(!c)return;
+ var st=STATS[id]||{sel:0,races:0,wins:0,podiums:0,last:null};
+ var wr=st.races>0?Math.round((st.wins/st.races)*100):0;
+ $('detTitle').textContent=c.n+' ('+tierOf(c.r)+')';
+ var b=$('detBody');
+ b.innerHTML='<div style="display:flex;gap:12px;align-items:center">'
+  +'<div style="width:84px;height:84px;border-radius:18px;overflow:hidden;border:2px solid '+c.c+';flex:0 0 auto;box-shadow:0 8px 20px rgba(0,0,0,.5)">'+getCharSVG(id)+'</div>'
+  +'<div style="flex:1;min-width:0">'
+  +'<div style="margin-bottom:4px">'+catBadge(c.cat)+' <span class="tag gd">พลัง '+c.r+'/9</span></div>'
+  +'<div style="font-size:.95em;color:#fff;font-weight:600;line-height:1.45">'+c.d+'</div>'
+  +'</div></div>'
+  +'<div class="panel pad" style="font-size:.84em;line-height:1.6">'
+  +'<div>⏱️ <b>จังหวะทำงาน (Timing):</b> '+(c.tm||'ตามเงื่อนไขความสามารถ')+'</div>'
+  +'<div>🔒 <b>ข้อจำกัด (Limit):</b> '+(c.lm||'ติดตัวทุกตา')+'</div>'
+  +(c.ref?'<div>🧭 <b>ต้นแบบอ้างอิง (Reference Mapping):</b> '+c.ref+' · <span style="color:var(--mint)">'+(c.ver||'Verified')+'</span></div>':'')
+  +'</div>'
+  +'<div class="eyebrow">สถิติการใช้งานของคุณ (Persistent Stats)</div>'
+  +'<div class="stat-grid">'
+  +'<div class="stat-box"><b>'+st.sel+'</b><span class="hint">ดราฟต์เข้าทีม</span></div>'
+  +'<div class="stat-box"><b>'+st.races+'</b><span class="hint">ลงแข่ง (เลก)</span></div>'
+  +'<div class="stat-box"><b>'+st.wins+'</b><span class="hint">ชนะที่ 1 🥇</span></div>'
+  +'<div class="stat-box"><b>'+st.podiums+'</b><span class="hint">ติดโพเดียม (1-2)</span></div>'
+  +'<div class="stat-box"><b>'+wr+'%</b><span class="hint">อัตราชนะ</span></div>'
+  +'<div class="stat-box"><b>'+(st.last||'—')+'</b><span class="hint">เลือกล่าสุด</span></div>'
+  +'</div>';
+ $('detailModal').classList.add('show');
+}
+
+var UI={
+ lastPhase:'',boardKey:'',gridKey:'',teamKey:'',cell:44,
+ tokens:{},bars:{},teams:{},offs:{},shown:{},anim:{},
+ resetAnim:function(){var k;for(k in this.anim)if(this.anim[k])clearInterval(this.anim[k]);
+  this.anim={};this.shown={};this.offs={};},
+
+ render:guard(function(v){
+  if(!v)return;
+  $('chipRoom').style.display=(v.mode==='online')?'flex':'none';
+  $('roomCode').textContent=v.code||'-----';
+  $('chipRace').style.display=(v.phase!=='lobby'&&v.phase!=='draft')?'flex':'none';
+  $('raceNum').textContent=v.raceNum||1;
+  $('chipPhase').style.display='flex';
+  $('phaseName').textContent={lobby:'🚪 ห้องรอ',draft:'📜 ดราฟต์',select:'🤫 เลือกลับ',reveal:'✨ เปิดตัว',
+   race:'🏃 กำลังแข่ง',raceend:'🏁 จบเลก',result:'🏅 ผลเลก',gameend:'🏆 แชมเปี้ยน'}[v.phase]||'—';
+  if(v.phase==='lobby')this.renderLobby(v);
+  else if(v.phase==='draft')this.renderDraft(v);
+  else if(v.phase==='select')this.renderSelect(v);
+  else if(v.phase==='reveal')this.renderReveal(v);
+  else if(v.phase==='race'||v.phase==='raceend')this.renderRace(v);
+  else if(v.phase==='result'||v.phase==='gameend')this.renderResult(v);
+  this.lastPhase=v.phase;
+ },'แสดงผล:'),
+
+ renderLobby:function(v){showScreen('sc-lobby');
+  $('lobbyCode').textContent=v.code||'-----';
+  var h=$('lobbyList');h.textContent='';
+  v.players.forEach(function(p,i){var row=el('div','prow');
+   var d=el('div','dot');d.style.background=p.color;d.style.color=p.color;row.appendChild(d);
+   var nm=el('span','pbname',p.name);nm.style.flex='0 0 auto';row.appendChild(nm);
+   if(i===0)row.appendChild(el('span','tag gd','โฮสต์'));
+   if(p.bot)row.appendChild(el('span','tag','บอท'));
+   if(!p.connected)row.appendChild(el('span','tag off','หลุดการเชื่อมต่อ'));
+   row.appendChild(el('span','spacer'));
+   row.appendChild(el('span','tag','ที่นั่ง '+(i+1)));
+   h.appendChild(row);});
+  var isH=v.players.length&&v.players[0].pid===v.myPid;
+  $('btnStartGame').style.display=isH?'inline-block':'none';
+  $('btnStartGame').disabled=v.players.length<2;
+  $('lobbyHint').textContent=isH?(v.players.length<2?'ต้องมีผู้เล่นอย่างน้อย 2 คนจึงจะเริ่มได้':'พร้อมเริ่มแล้ว! ('+v.players.length+'/6 คน)')
+   :'รอเจ้าของห้องกดเริ่มแคมเปญ… ('+v.players.length+'/6 คน)';},
+
+ makeCard:function(id,clickable){
+  var c=CH[id],card=el('div','card');
+  card.style.setProperty('--cc',c.c+'4D');
+  var ib=el('button','info-btn','ℹ');ib.title='ดูรายละเอียดและสถิติ';
+  ib.onclick=function(e){e.stopPropagation();openCharDetail(id);};
+  card.appendChild(ib);
+  var cz=el('div','crest-zone');
+  var av=el('div','ava');av.style.setProperty('--cc',c.c+'55');av.innerHTML=getCharSVG(id);
+  cz.appendChild(av);
+  var idz=el('div','idz');
+  idz.appendChild(el('div','cname',c.n));
+  var ct=el('div','ctier');ct.innerHTML=tierOf(c.r)+' '+catBadge(c.cat);
+  idz.appendChild(ct);
+  cz.appendChild(idz);
+  card.appendChild(cz);
+  card.appendChild(el('div','cbody',c.d));
+  var ft=el('div','cfoot');
+  var bar=el('div','pbar'),fill=el('i');
+  fill.style.width=Math.round(c.r/9*100)+'%';bar.appendChild(fill);
+  ft.appendChild(bar);
+  var st=STATS[id]||{wins:0,races:0};
+  ft.appendChild(el('span','pval',(st.races?('🥇'+st.wins+'/'+st.races+' · '):'')+c.r+'/9'));
+  card.appendChild(ft);
+  if(!clickable){card.onclick=function(){openCharDetail(id);};}
+  return card;},
+
+ renderDraft:function(v){showScreen('sc-draft');
+  var D=v.draft,my=(D.cur===v.myPid),self=this;
+  var cur=v.players.filter(function(p){return p.pid===D.cur;})[0];
+  $('draftTurn').textContent=my?'🎯 ตาของคุณดราฟต์!':('⏳ รอ '+(cur?cur.name:'…'));
+  $('draftCount').textContent='รอบ '+D.round+'/4 · เหลือ '+D.pool.length+' ตัว';
+  var grid=$('draftGrid');grid.textContent='';
+  var q=(DRAFT_FILTER.q||'').toLowerCase();
+  D.pool.forEach(function(id){
+   var c=CH[id];
+   if(DRAFT_FILTER.cat!=='all'&&c.cat!==DRAFT_FILTER.cat)return;
+   if(q&&c.n.toLowerCase().indexOf(q)<0&&c.d.toLowerCase().indexOf(q)<0)return;
+   var card=self.makeCard(id,true);
+   if(!my)card.classList.add('dis');
+   card.onclick=function(){if(!my)return;AU.unlock();AU.s('click');CLIENT.send({type:'draftPick',ch:id});};
+   grid.appendChild(card);});
+  var strip=$('draftTeams'),tkey=v.players.map(function(p){return p.pid;}).join(',');
+  if(this.teamKey!==tkey){this.teamKey=tkey;strip.textContent='';this.teams={};
+   v.players.forEach(function(p){
+    var box=el('div','tsi');box.style.setProperty('--pc',p.color);
+    if(p.pid===v.myPid)box.classList.add('me');
+    var hd=el('div','tsi-head');
+    var d=el('span','dot');d.style.cssText='width:10px;height:10px;background:'+p.color+';color:'+p.color;
+    hd.appendChild(d);
+    hd.appendChild(el('span','tsi-name',p.name+(p.bot?' 🤖':'')+(p.pid===v.myPid?' (คุณ)':'')));
+    var n=el('span','tsi-n','0/4');hd.appendChild(n);
+    box.appendChild(hd);
+    var ic=el('div','tsi-icons');box.appendChild(ic);
+    strip.appendChild(box);
+    self.teams[p.pid]={box:box,n:n,ic:ic};});}
+  v.players.forEach(function(p){
+   var t=self.teams[p.pid];if(!t)return;
+   t.box.classList.toggle('cur',p.pid===D.cur);
+   t.n.textContent=p.team.length+'/4';
+   t.ic.textContent='';
+   p.team.forEach(function(id){var m=el('div','mini');m.innerHTML=getCharSVG(id);
+    m.title=CH[id].n+' — '+CH[id].d;m.onclick=function(){openCharDetail(id);};t.ic.appendChild(m);});
+   for(var k=p.team.length;k<4;k++)t.ic.appendChild(el('div','mini empty','·'));});},
+
+ renderSelect:function(v){showScreen('sc-select');
+  var me=v.players.filter(function(p){return p.pid===v.myPid;})[0],S=v.select;
+  $('selInfo').textContent='เลกที่ '+v.raceNum+'/4 · '+(trackOf(v.raceNum)==='wild'?'🌪️ หุบเขาพายุแปรปรวน':'🛸 วงแหวนอีเทอร์หลวง');
+  var pool=$('selPool');pool.textContent='';
+  if(me){me.team.forEach(function(id){
+   var used=me.used.indexOf(id)>=0,c=CH[id];
+   var card=el('div','selcard');
+   card.style.setProperty('--cc',c.c+'59');
+   if(used)card.classList.add('dis');
+   if(S.myPick===id||(!S.myPick&&CLIENT.myPickTemp===id))card.classList.add('sel');
+   if(S.myPick===id)card.appendChild(el('div','lockb','🔒 ยืนยันแล้ว'));
+   var av=el('div','ava2');av.innerHTML=getCharSVG(id);card.appendChild(av);
+   card.appendChild(el('div','cname2',c.n));
+   var ct=el('div','ctier');ct.innerHTML=tierOf(c.r)+' '+catBadge(c.cat);card.appendChild(ct);
+   card.appendChild(el('div','cdesc2',c.d));
+   if(used)card.appendChild(el('div','usedt','— ลงแข่งในเลกก่อนแล้ว —'));
+   card.onclick=function(){
+    if(used||S.myPick)return;
+    AU.unlock();AU.s('click');
+    if(CLIENT.myPickTemp===id){CLIENT.send({type:'select',ch:id});return;}
+    CLIENT.myPickTemp=id;UI.renderSelect(v);};
+   pool.appendChild(card);});}
+  var st=$('selStatus');st.textContent='';
+  v.players.forEach(function(p){
+   var lk=S.locked.indexOf(p.pid)>=0;
+   var b=el('div','sbadge'+(lk?' ok':''));
+   var d=el('span','dot');d.style.cssText='width:9px;height:9px;background:'+p.color+';color:'+p.color;
+   b.appendChild(d);
+   b.appendChild(el('span',null,p.name+(p.bot?' 🤖':'')));
+   b.appendChild(el('span',null,lk?'✅':'⏳'));
+   st.appendChild(b);});
+  var btn=$('btnLockPick');
+  btn.disabled=!!S.myPick||!CLIENT.myPickTemp;
+  btn.textContent=S.myPick?'🔒 ยืนยันแล้ว — รอผู้เล่นอื่น':'✅ ยืนยันนักวิ่งลงเลกนี้';
+  $('selMsg').textContent=S.locked.length+'/'+S.needed+' คน';},
+
+ renderReveal:function(v){showScreen('sc-reveal');
+  var g=$('revealGrid');g.textContent='';AU.s('reveal');
+  (v.reveal||[]).forEach(function(r,i){
+   var c=CH[r.ch]||{i:'❔',n:'ไม่ทราบ',d:'',r:0};
+   var card=el('div','revcard');
+   card.style.animationDelay=(i*0.12)+'s';card.style.borderColor=r.color;
+   card.style.boxShadow='0 14px 32px rgba(0,0,0,.5),0 0 28px '+r.color+'55';
+   var av=el('div','ava2');av.innerHTML=getCharSVG(r.ch);card.appendChild(av);
+   card.appendChild(el('div','cname2',c.n));
+   card.appendChild(el('div','cdesc2',c.d));
+   var nm=el('div','pbchar',r.name);nm.style.color=r.color;card.appendChild(nm);
+   g.appendChild(card);});},
+
+ fitBoard:function(){
+  var wrap=$('boardWrap'),b=$('board');
+  if(!wrap||!b)return;
+  var w=wrap.clientWidth-12,h=wrap.clientHeight-12;
+  var s=Math.max(150,Math.min(w,h));
+  b.style.width=s+'px';b.style.height=s+'px';
+  this.cell=s/COLS;
+  b.style.setProperty('--cell',this.cell+'px');
+  var k;for(k in this.tokens)this.place(k,this.shown[k]||0);
+  this.updateCamera();},
+
+ updateCamera:function(){
+  var b=$('board');if(!b)return;
+  if(!CFG.camFollow||!CLIENT.view||!CLIENT.view.race){b.style.transform='none';return;}
+  var curPid=CLIENT.view.race.curPid,t=this.tokens[curPid];
+  if(!t||t._x==null){b.style.transform='none';return;}
+  var s=parseFloat(b.style.width)||240,cx=s/2,cy=s/2;
+  var dx=clamp((cx-t._x)*0.45,-s*0.24,s*0.24),dy=clamp((cy-t._y)*0.45,-s*0.24,s*0.24);
+  b.style.transform='scale(1.26) translate('+dx+'px,'+dy+'px)';
+ },
+
+ buildBoard:function(v){
+  var R=v.race,cells=$('cells'),toks=$('toks'),self=this;
+  this.resetAnim();
+  cells.textContent='';toks.textContent='';this.tokens={};
+  var pts=[],i,rc;
+  for(i=0;i<=GOAL;i++){rc=cellRC(i);pts.push((rc.c+0.5)+','+(rc.r+0.5));}
+  var ps=pts.join(' ');
+  $('pOuter').setAttribute('points',ps);
+  $('pMid').setAttribute('points',ps);
+  $('pFlow').setAttribute('points',ps);
+  for(i=0;i<=GOAL;i++){
+   rc=cellRC(i);var c=el('div','cell');
+   c.style.gridRow=String(rc.r+1);c.style.gridColumn=String(rc.c+1);
+   if(i>0&&i<GOAL)c.appendChild(el('div','cnum',String(i)));
+   if(i===0){c.classList.add('start');
+    c.appendChild(el('div','cico','🚩'));c.appendChild(el('div','clabel','จุดเริ่ม'));}
+   else if(i===GOAL){c.classList.add('finish');
+    c.appendChild(el('div','cico','🏆'));c.appendChild(el('div','clabel','เส้นชัย'));}
+   else{var sp=spaceAt(R.track,i);
+    if(sp){if(sp.t==='star'){c.classList.add('sp-star');c.appendChild(el('div','cico','⭐'));
+      c.appendChild(el('div','clabel','+1 แต้ม'));}
+     else if(sp.t==='trip'){c.classList.add('sp-trip');c.appendChild(el('div','cico','💥'));
+      c.appendChild(el('div','clabel','สะดุด'));}
+     else if(sp.v>0){c.classList.add('sp-fwd');c.appendChild(el('div','cico','➡️'));
+      c.appendChild(el('div','clabel','+'+sp.v));}
+     else{c.classList.add('sp-back');c.appendChild(el('div','cico','⬅️'));
+      c.appendChild(el('div','clabel',String(sp.v)));}}}
+   cells.appendChild(c);}
+  R.racers.forEach(function(r){
+   var p=v.players.filter(function(x){return x.pid===r.pid;})[0];
+   var t=el('div','tok');t.innerHTML=getCharSVG(r.ch);
+   t.style.background='linear-gradient(160deg,'+p.color+',rgba(6,8,28,.8))';
+   t.style.setProperty('--pc',p.color);
+   toks.appendChild(t);
+   self.tokens[r.pid]=t;self.shown[r.pid]=r.pos;self.offs[r.pid]={i:0,n:1};});
+  this.fitBoard();},
+
+ place:function(pid,idx){
+  var t=this.tokens[pid];if(!t)return;
+  idx=clamp(idx||0,0,GOAL);
+  var cell=this.cell||44,rc=cellRC(idx),o=this.offs[pid]||{i:0,n:1};
+  var tab=STACK[clamp(o.n,1,6)]||STACK[1];
+  var off=tab[clamp(o.i,0,tab.length-1)]||[0,0];
+  var x=(rc.c+0.5+off[0])*cell,y=(rc.r+0.5+off[1])*cell;
+  t.style.left=x+'px';t.style.top=y+'px';
+  t.style.setProperty('--ts',o.n<=2?'1':(o.n<=4?'.86':'.76'));
+  t._x=x;t._y=y;},
+
+ moveToken:function(pid,target){
+  var self=this,t=this.tokens[pid];if(!t)return;
+  if(this.shown[pid]===undefined)this.shown[pid]=target;
+  if(this.anim[pid]){clearInterval(this.anim[pid]);this.anim[pid]=null;}
+  var cur=this.shown[pid];
+  if(cur===target){this.place(pid,cur);this.updateCamera();return;}
+  var dir=(target>cur)?1:-1,diff=Math.abs(target-cur);
+  var step=clamp(Math.round((CFG.fast?280:580)/diff),35,130);
+  t.style.transitionDuration=Math.round(step*0.85)+'ms';
+  var tick=function(){cur+=dir;self.shown[pid]=cur;self.place(pid,cur);self.updateCamera();
+   if(cur===target){clearInterval(self.anim[pid]);self.anim[pid]=null;t.style.transitionDuration='120ms';}};
+  tick();
+  if(cur!==target)this.anim[pid]=setInterval(tick,step);},
+
+ renderRace:function(v){
+  showScreen('sc-race');
+  var R=v.race,self=this;if(!R)return;
+  $('raceTrackType').textContent=(R.track==='wild'?'🌪️ หุบเขาพายุแปรปรวน · ⭐💥➡️':'🛸 วงแหวนอีเทอร์หลวง');
+  var strip=$('turnStrip'),skey=R.num+'|'+R.order.join(',');
+  if(strip._key!==skey){strip.textContent='';strip._key=skey;strip._map={};
+   R.order.forEach(function(pid,i){
+    var p=v.players.filter(function(x){return x.pid===pid;})[0];
+    var c=el('div','tchip');
+    var d=el('span','dot');d.style.cssText='width:9px;height:9px;background:'+p.color+';color:'+p.color;
+    c.appendChild(d);
+    var ic=el('span','mini-ava');c.appendChild(ic);
+    c.appendChild(el('span',null,p.name+(p.bot?' 🤖':'')));
+    strip.appendChild(c);strip._map[pid]={c:c,ic:ic};});}
+  R.racers.forEach(function(r){var m=strip._map[r.pid];if(!m)return;
+   m.ic.innerHTML=getCharSVG(r.ch);
+   m.c.classList.toggle('cur',R.curPid===r.pid&&!r.finished&&!r.eliminated);
+   m.c.classList.toggle('fin',r.finished);
+   m.c.classList.toggle('elim',!!r.eliminated);});
+
+  var bkey=R.num+'|'+R.racers.map(function(r){return r.pid;}).join(',');
+  if(this.boardKey!==bkey){this.boardKey=bkey;this.buildBoard(v);}
+
+  var groups={};
+  R.racers.forEach(function(r){var k='k'+r.pos;(groups[k]=groups[k]||[]).push(r.pid);});
+  R.racers.forEach(function(r){var g=groups['k'+r.pos];
+   self.offs[r.pid]={i:g.indexOf(r.pid),n:g.length};});
+  R.racers.forEach(function(r){
+   var t=self.tokens[r.pid];if(!t)return;
+   if(t._ch!==r.ch){t._ch=r.ch;t.innerHTML=getCharSVG(r.ch);}
+   t.classList.toggle('trip',!!r.tripped&&!r.finished);
+   t.classList.toggle('elim',!!r.eliminated);
+   t.classList.toggle('act',R.curPid===r.pid&&!r.finished&&!r.eliminated);
+   t.classList.toggle('fin',!!r.finished);
+   self.moveToken(r.pid,r.pos);});
+
+  var gkey=R.num+'|'+v.players.map(function(p){return p.pid;}).join(',');
+  var grid=$('playerGrid');
+  if(this.gridKey!==gkey){this.gridKey=gkey;grid.textContent='';this.bars={};
+   v.players.forEach(function(p){
+    var card=el('div','pbcard');card.style.setProperty('--pc',p.color);
+    var top=el('div','pbtop');
+    var ava=el('span','pbava');top.appendChild(ava);
+    top.appendChild(el('span','pbname',p.name+(p.bot?' 🤖':'')+(p.pid===v.myPid?' (คุณ)':'')));
+    var sc=el('span','pbsc','0');top.appendChild(sc);
+    card.appendChild(top);
+    var ch=el('div','pbchar','—');card.appendChild(ch);
+    var de=el('div','pbdesc','');card.appendChild(de);
+    var mt=el('div','pbmeta','');card.appendChild(mt);
+    grid.appendChild(card);
+    self.bars[p.pid]={card:card,ava:ava,ch:ch,de:de,mt:mt,sc:sc};});}
+  v.players.forEach(function(p){
+   var b=self.bars[p.pid];if(!b)return;
+   var r=R.racers.filter(function(x){return x.pid===p.pid;})[0];
+   b.sc.textContent=String(p.score);
+   b.card.classList.toggle('cur',R.curPid===p.pid);
+   b.card.classList.toggle('off',!p.connected);
+   if(r){var shown=r.copy?r.copy:r.ch;
+    b.ava.innerHTML=getCharSVG(r.ch);
+    b.card.onclick=function(){openCharDetail(shown);};
+    b.ch.textContent=chName(r.ch)+(r.copy?(' → '+chName(r.copy)):'');
+    b.ch.style.color=chColor(shown);
+    b.de.textContent=(r.ch==='egg'&&!r.hatched)?'🔒 ไข่ปริศนายังไม่ฟัก':chDesc(shown);
+    var mt='📍 '+r.pos+'/'+GOAL;
+    if(r.coins>0)mt+=' · 💰'+r.coins;
+    if(r.hasMount)mt+=' · 🐗+2';
+    if(r.tripped)mt+=' · 🤕ล้ม';
+    if(r.eliminated)mt+=' · 💀คัดออก';
+    if(r.finished)mt+=' · '+(r.rank===1?'🥇ที่ 1':'🥈ที่ 2');
+    b.mt.textContent=mt;}});
+
+  var db=$('dieBox');
+  var dt=(R.die!=null)?String(R.die):(R.dice?R.dice.join('/'):'🎲');
+  if(db.textContent!==dt){db.textContent=dt;db.classList.remove('roll');void db.offsetWidth;db.classList.add('roll');}
+  var A=R.awaiting,cur=v.players.filter(function(p){return p.pid===R.curPid;})[0];
+  var my=!!(A&&A.pid===v.myPid);
+  $('phaseMsg').textContent=(v.phase==='raceend')?'🏁 จบเลก กำลังสรุปผล…'
+   :(my?('🎯 ตาของคุณ — '+(A.label||'')):('⏳ ตาของ '+(cur?cur.name:'…')+((cur&&(cur.bot||cur.auto))?' 🤖':'')));
+  $('logline').textContent=(v.log&&v.log.length)?v.log[v.log.length-1]:'';
+  var ab=$('actBtns'),akey=my?(A.kind+'|'+A.options.map(function(o){return o.id;}).join(',')):'';
+  if(ab._key!==akey){ab.textContent='';ab._key=akey;
+   if(my)A.options.forEach(function(o){
+    var b=el('button','btn'+((o.id==='roll')?'':' sec'),o.label);
+    b.onclick=function(){AU.unlock();AU.s('click');ab.textContent='';ab._key='#sent';
+     CLIENT.send({type:'act',opt:o.id});};
+    ab.appendChild(b);});}},
+
+ spawnFx:function(pid,txt,kind){try{
+  var t=this.tokens[pid];if(!t)return;
+  var host=$('toks');
+  var f=el('div','fx',txt);
+  f.style.left=(t._x||0)+'px';f.style.top=(t._y||0)+'px';
+  f.style.color=(kind==='bad')?'#FF8FB0':((kind==='finish')?'#FFE8A3':'#A5F3FF');
+  host.appendChild(f);setTimeout(function(){f.remove();},1250);
+  if(kind==='bad'){t.classList.remove('hit');void t.offsetWidth;t.classList.add('hit');}
+  var s=el('div','shock');
+  s.style.left=(t._x||0)+'px';s.style.top=(t._y||0)+'px';
+  s.style.borderColor=(kind==='bad')?'#FF568E':((kind==='finish')?'#F6C453':'#38E2F7');
+  host.appendChild(s);setTimeout(function(){s.remove();},850);
+ }catch(e){}},
+
+ castFx:function(pid,ch,txt){try{
+  var col=chColor(ch),t=this.tokens[pid];
+  if(t){t.style.setProperty('--sc',col);
+   t.classList.remove('cast');void t.offsetWidth;t.classList.add('cast');
+   setTimeout(function(){t.classList.remove('cast');},1600);}
+  var sc=$('skillCast');
+  sc.style.setProperty('--sc',col);sc.textContent=txt;sc.classList.add('show');
+  clearTimeout(sc._t);sc._t=setTimeout(function(){sc.classList.remove('show');},1500);
+ }catch(e){}},
+
+ renderResult:function(v){showScreen('sc-result');
+  var res=v.result;if(!res)return;
+  var fin=(v.phase==='gameend'),gi=clamp(res.race-1,0,3);
+  $('resTitle').textContent=fin?'🏆 แชมเปี้ยน อีเธอเรียม เดอร์บี้ (4 เลก)':'🏅 ผลการแข่งขันเลกที่ '+res.race;
+  $('resSub').textContent=fin?('🎉 แชมป์สูงสุดคือ '+(res.standings[0]?res.standings[0].name:'-')+'!')
+   :('คะแนนเลกนี้ 🥇 '+GOLD[gi]+' แต้ม · 🥈 '+SILVER[gi]+' แต้ม');
+  var body=$('resBody');body.textContent='';
+  body.appendChild(el('h3',null,'สรุปอันดับเลกที่ '+res.race));
+  res.rows.forEach(function(r){
+   var row=el('div','prow2'+(r.rank===1?' g1':(r.rank===2?' g2':'')));
+   row.appendChild(el('span',null,r.rank===1?'🥇':(r.rank===2?'🥈':'—')));
+   var av=el('div','pbava');av.innerHTML=getCharSVG(r.ch);row.appendChild(av);
+   var w=el('div','who');
+   w.appendChild(el('div','nm',r.name));
+   w.appendChild(el('div','sub',chName(r.ch)+(r.rank?'':(' · ไปถึงช่อง '+(r.pos||0)))));
+   row.appendChild(w);
+   row.appendChild(el('div','sc',r.pts?('+'+r.pts):'0'));
+   body.appendChild(row);});
+  body.appendChild(el('h3',null,'ตารางคะแนนรวมแคมเปญ'));
+  res.standings.forEach(function(s,i){
+   var row=el('div','prow2'+(i===0?' g1':''));
+   row.appendChild(el('span',null,(i+1)+'.'));
+   var d=el('div','dot');d.style.background=s.color;d.style.color=s.color;row.appendChild(d);
+   var w=el('div','who');
+   w.appendChild(el('div','nm',s.name));
+   w.appendChild(el('div','sub','🥇 '+s.golds+' · 🥈 '+s.silvers+' · ⭐ '+s.stars));
+   row.appendChild(w);
+   row.appendChild(el('div','sc',String(s.score)));
+   body.appendChild(row);});
+  var isH=v.players.length&&v.players[0].pid===v.myPid;
+  $('btnNextRace').style.display=(!fin&&isH)?'inline-block':'none';
+  $('btnBackMenu').style.display=fin?'inline-block':'none';
+  $('resHint').textContent=fin?'จบแคมเปญ 4 เลกเรียบร้อย!':(isH?'':'รอเจ้าของห้องกดไปเลกถัดไป…');
+  if(fin&&this.lastPhase!=='gameend'){fireworks(8);AU.s('victory');}}
+};
+
+/* ========== CODEX & 1-TO-1 MAPPING TABLE ========== */
+function renderCodex(){
+ var g=$('codexGrid');g.textContent='';
+ var q=(CODEX_FILTER.q||'').toLowerCase();
+ CHIDS.forEach(function(id){
+  var c=CH[id];
+  if(CODEX_FILTER.cat!=='all'&&c.cat!==CODEX_FILTER.cat)return;
+  if(CODEX_FILTER.tp!=='all'&&c.tp!==CODEX_FILTER.tp)return;
+  if(q&&c.n.toLowerCase().indexOf(q)<0&&c.d.toLowerCase().indexOf(q)<0&&(c.ref||'').toLowerCase().indexOf(q)<0)return;
+  g.appendChild(UI.makeCard(id,false));
+ });
+}
+function renderMappingTable(){
+ var m=$('codexMapView');
+ var html='<table class="map-table"><thead><tr><th># / ต้นแบบอ้างอิง</th><th>นักวิ่งใหม่ (Aetherium IP)</th><th>ความสามารถ & จังหวะทำงาน</th><th>สถานะการตรวจสอบ</th></tr></thead><tbody>';
+ CHIDS.forEach(function(id){
+  var c=CH[id];if(c.cat==='orig')return;
+  html+='<tr onclick="document.getElementById(\'codexModal\').classList.remove(\'show\')" style="cursor:pointer">'
+   +'<td><b>'+(c.ref||id)+'</b><br>'+catBadge(c.cat)+'</td>'
+   +'<td><b>'+c.n+'</b><br><span class="hint">ID: '+id+'</span></td>'
+   +'<td>'+c.d+'<br><span class="hint">⏱️ '+c.tm+' · 🔒 '+c.lm+'</span></td>'
+   +'<td style="color:var(--mint)">'+(c.ver||'Verified')+'</td></tr>';
+ });
+ html+='</tbody></table>';
+ m.innerHTML=html;
+}
+
+/* ========== MENU ACTIONS & EVENT BINDINGS ========== */
+var BOTNAMES=['เซเรน่า','ก็อตเฟรย์','มิลก้า','โอริออน','ลูน่า','ไครอส','เวก้า','ซาฟิร่า'];
+function getName(){var n=($('inName').value||'').trim();
+ if(!n){n='นักแข่ง'+(100+ri(900));$('inName').value=n;}
+ return n.slice(0,12);}
+function startSolo(){AU.unlock();
+ CFG.aiDiff=$('selAiDiff').value||'tactical';
+ CFG.poolMode=$('selDraftPoolMode').value||'all';
+ GAME.mode='solo';GAME.myName=getName();GAME.code='SOLO';
+ NET.destroy();CLIENT.reset();
+ HOST.newGame('solo','SOLO');
+ var me=HOST.addPlayer(GAME.myName,false);CLIENT.myPid=me.pid;
+ var nm=shuffle(BOTNAMES.slice());
+ for(var i=1;i<GAME.botCount;i++)HOST.addPlayer(nm[i-1],true);
+ HOST.startGame();}
+function createRoom(){AU.unlock();
+ if(!NET.available()){toast('โหมดออนไลน์ไม่พร้อมใช้งาน');return;}
+ GAME.myName=getName();CFG.poolMode=$('selDraftPoolMode').value||'all';
+ var code=NET.makeCode();toast('กำลังสร้างห้อง…');
+ NET.host(code,function(err){
+  if(err){toast(err);return;}
+  GAME.mode='online';GAME.code=code;CLIENT.reset();
+  HOST.newGame('online',code);
+  var me=HOST.addPlayer(GAME.myName,false);CLIENT.myPid=me.pid;
+  try{sessionStorage.setItem('ad_name',GAME.myName);sessionStorage.setItem('ad_code',code);}catch(e){}
+  try{history.replaceState(null,'','#'+code);}catch(e){}
+  HOST.broadcast();toast('สร้างห้องสำเร็จ: '+code);});}
+function joinRoom(){AU.unlock();
+ if(!NET.available()){toast('โหมดออนไลน์ไม่พร้อมใช้งาน');return;}
+ var code=($('inCode').value||'').trim().toUpperCase();
+ if(code.length!==5){toast('กรุณาใส่รหัสห้อง 5 ตัวอักษร');return;}
+ GAME.myName=getName();GAME.mode='online';GAME.code=code;
+ HOST.on=false;CLIENT.reset();toast('กำลังเชื่อมต่อ…');
+ NET.join(code,GAME.myName,function(err){
+  if(err){toast(err);return;}
+  try{sessionStorage.setItem('ad_name',GAME.myName);sessionStorage.setItem('ad_code',code);}catch(e){}
+  try{history.replaceState(null,'','#'+code);}catch(e){}
+  toast('เข้าร่วมห้องแล้ว');});}
+function backHome(){
+ try{HOST.on=false;if(HOST.botTimer)clearTimeout(HOST.botTimer);}catch(e){}
+ NET.destroy();CLIENT.reset();GAME.mode=null;GAME.code=null;
+ try{history.replaceState(null,'',location.pathname);}catch(e){}
+ $('chipRoom').style.display='none';$('chipRace').style.display='none';$('chipPhase').style.display='none';
+ showScreen('sc-menu');toast('กลับสู่เมนูหลักแล้ว');}
+
+document.addEventListener('click',function(){AU.unlock();},{once:true});
+document.addEventListener('touchstart',function(){AU.unlock();},{once:true,passive:true});
+$('errClose').onclick=function(){$('errPanel').classList.remove('show');};
+$('pmMinus').onclick=function(){GAME.botCount=clamp(GAME.botCount-1,2,6);$('pmCount').textContent=GAME.botCount;AU.s('click');};
+$('pmPlus').onclick=function(){GAME.botCount=clamp(GAME.botCount+1,2,6);$('pmCount').textContent=GAME.botCount;AU.s('click');};
+$('btnSolo').onclick=guard(startSolo,'เริ่มเกมเดี่ยว:');
+$('btnCreate').onclick=guard(createRoom,'สร้างห้อง:');
+$('btnJoinForm').onclick=function(){var f=$('joinForm');f.style.display=(f.style.display==='flex')?'none':'flex';};
+$('btnJoin').onclick=guard(joinRoom,'เข้าร่วมห้อง:');
+$('btnStartGame').onclick=function(){AU.s('click');CLIENT.send({type:'startGame'});};
+$('btnLockPick').onclick=function(){if(!CLIENT.myPickTemp)return;AU.s('click');CLIENT.send({type:'select',ch:CLIENT.myPickTemp});};
+$('btnNextRace').onclick=function(){AU.s('click');CLIENT.myPickTemp=null;CLIENT.send({type:'nextRace'});};
+$('btnBackMenu').onclick=backHome;
+$('btnHome').onclick=backHome;
+$('btnRules').onclick=function(){$('rulesModal').classList.add('show');};
+$('btnCloseRules').onclick=function(){$('rulesModal').classList.remove('show');};
+$('rulesModal').onclick=function(e){if(e.target===this)this.classList.remove('show');};
+
+/* Codex & Filter bindings */
+$('btnCodex').onclick=function(){renderCodex();renderMappingTable();$('codexModal').classList.add('show');};
+$('btnCloseCodex').onclick=function(){$('codexModal').classList.remove('show');};
+$('codexModal').onclick=function(e){if(e.target===this)this.classList.remove('show');};
+$('btnTabRoster').onclick=function(){$('codexRosterView').style.display='block';$('codexFilterWrap').style.display='flex';$('codexMapView').style.display='none';};
+$('btnTabMap').onclick=function(){$('codexRosterView').style.display='none';$('codexFilterWrap').style.display='none';$('codexMapView').style.display='block';};
+$('codexSearch').addEventListener('input',function(){CODEX_FILTER.q=this.value;renderCodex();});
+$('codexTypeFilter').addEventListener('change',function(){CODEX_FILTER.tp=this.value;renderCodex();});
+$('codexTabs').addEventListener('click',function(e){var b=e.target.closest('.ftab');if(!b)return;
+ var ts=$('codexTabs').querySelectorAll('.ftab');for(var i=0;i<ts.length;i++)ts[i].classList.remove('active');
+ b.classList.add('active');CODEX_FILTER.cat=b.getAttribute('data-cat');renderCodex();});
+
+$('draftSearch').addEventListener('input',function(){DRAFT_FILTER.q=this.value;if(CLIENT.view&&CLIENT.view.phase==='draft')UI.renderDraft(CLIENT.view);});
+$('draftTabs').addEventListener('click',function(e){var b=e.target.closest('.ftab');if(!b)return;
+ var ts=$('draftTabs').querySelectorAll('.ftab');for(var i=0;i<ts.length;i++)ts[i].classList.remove('active');
+ b.classList.add('active');DRAFT_FILTER.cat=b.getAttribute('data-cat');
+ if(CLIENT.view&&CLIENT.view.phase==='draft')UI.renderDraft(CLIENT.view);});
+
+/* Detail, Settings, Log, Camera */
+$('btnCloseDetail').onclick=function(){$('detailModal').classList.remove('show');};
+$('detailModal').onclick=function(e){if(e.target===this)this.classList.remove('show');};
+$('btnSettings').onclick=function(){$('settingsModal').classList.add('show');};
+$('btnCloseSettings').onclick=function(){$('settingsModal').classList.remove('show');};
+$('settingsModal').onclick=function(e){if(e.target===this)this.classList.remove('show');};
+$('chkFastAnim').onchange=function(){CFG.fast=this.checked;toast(CFG.fast?'เปิดโหมดอนิเมชันความเร็วสูง':'ปิดโหมดความเร็วสูง');};
+$('chkReducedMotion').onchange=function(){CFG.reduced=this.checked;document.body.classList.toggle('reduced-motion',CFG.reduced);};
+$('chkAutoCam').onchange=function(){CFG.camFollow=this.checked;
+ $('btnCamToggle').textContent=CFG.camFollow?'🎥 มุมมอง: ติดตามผู้เล่น':'🎥 มุมมอง: เต็มสนาม';UI.updateCamera();};
+$('btnCamToggle').onclick=function(){CFG.camFollow=!CFG.camFollow;$('chkAutoCam').checked=CFG.camFollow;
+ this.textContent=CFG.camFollow?'🎥 มุมมอง: ติดตามผู้เล่น':'🎥 มุมมอง: เต็มสนาม';UI.updateCamera();};
+$('btnResetStats').onclick=function(){try{localStorage.removeItem(STATS_KEY);}catch(e){}loadStats();renderCodex();toast('รีเซ็ตสถิติเรียบร้อยแล้ว');};
+
+$('btnLogModal').onclick=function(){
+ var l=$('logHistoryList');l.textContent='';
+ var logs=(CLIENT.view&&CLIENT.view.fullLog)||[];
+ if(!logs.length)l.appendChild(el('div','hint','ยังไม่มีบันทึกเหตุการณ์ในการแข่งขันนี้'));
+ else logs.slice().reverse().forEach(function(item){l.appendChild(el('div','prow',item));});
+ $('logModal').classList.add('show');};
+$('btnCloseLog').onclick=function(){$('logModal').classList.remove('show');};
+$('logModal').onclick=function(e){if(e.target===this)this.classList.remove('show');};
+
+$('btnMusic').onclick=function(){AU.unlock();AU.music=!AU.music;this.classList.toggle('off',!AU.music);
+ if(AU.music)AU.startMusic();else AU.stopMusic();};
+$('btnSfx').onclick=function(){AU.unlock();AU.sfx=!AU.sfx;this.classList.toggle('off',!AU.sfx);};
+$('btnCopyCode').onclick=function(){var c=$('lobbyCode').textContent;
+ try{navigator.clipboard.writeText(c);toast('คัดลอกรหัสห้องแล้ว');}catch(e){toast('รหัสห้อง: '+c);}};
+$('btnCopyLink').onclick=function(){var u=location.origin+location.pathname+'#'+$('lobbyCode').textContent;
+ try{navigator.clipboard.writeText(u);toast('คัดลอกลิงก์เชิญเพื่อนแล้ว');}catch(e){toast(u);}};
+$('inCode').addEventListener('input',function(){this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);});
+window.addEventListener('resize',function(){UI.fitBoard();});
+window.addEventListener('orientationchange',function(){setTimeout(function(){UI.fitBoard();},250);});
+try{if(window.ResizeObserver){new ResizeObserver(function(){UI.fitBoard();}).observe($('boardWrap'));}}catch(e){}
+
+/* ========== INIT ========== */
+(function init(){
+ try{var h=(location.hash||'').replace('#','').toUpperCase().slice(0,5);
+  if(h.length===5){$('inCode').value=h;$('joinForm').style.display='flex';toast('พบรหัสห้อง '+h+' จากลิงก์');}
+  var sn=sessionStorage.getItem('ad_name');if(sn)$('inName').value=sn;}catch(e){}
+ $('pmCount').textContent=GAME.botCount;
+ if(window.__PEER_FAIL)$('netHint').textContent='⚠️ โหลดระบบออนไลน์ไม่สำเร็จ — ยังเล่นโหมดสู้กับบอทได้ตามปกติ';
+ showScreen('sc-menu');
+})();
+})();
+</script>
+</body>
+</html>
